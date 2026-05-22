@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<title>₿earified · Preview Cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/bearified-icon.svg" />
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg1); min-height: 100%; }
+  body { font-family: var(--font-sans); overflow-x: hidden; }
+  ::selection { background: var(--accent); color: var(--accent-fg); }
+  a { color: inherit; text-decoration: none; }
+
+  .bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.20 0 0) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.20 0 0) 1px, transparent 1px);
+    background-size: 60px 60px; opacity: 0.30;
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04; mix-blend-mode: overlay;
+  }
+
+  main { position: relative; z-index: 1; padding: 32px 32px 64px; max-width: 1440px; margin: 0 auto; }
+  @media (max-width: 720px) { main { padding: 20px 16px 48px; } }
+
+  .top-bar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 12px 16px; margin-bottom: 32px;
+    border: 1px solid var(--border);
+    background: oklch(0.10 0 0);
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3);
+  }
+  .top-bar img { width: 18px; height: 18px; }
+  .top-bar b { color: var(--fg1); font-weight: 500; }
+  .top-bar .pipe { color: var(--border); }
+  .top-bar .right { margin-left: auto; }
+  .top-bar a { transition: color 200ms; }
+  .top-bar a:hover { color: var(--accent); }
+
+  .head { margin-bottom: 40px; }
+  .head .eyebrow {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent);
+  }
+  .head h1 {
+    margin-top: 8px;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.95; letter-spacing: -0.005em;
+    color: var(--fg1);
+  }
+  .head .sub {
+    margin-top: 16px; max-width: 56rem;
+    font-family: var(--font-mono); font-size: 12px;
+    line-height: 1.7; color: var(--fg3);
+  }
+  .head .sub a { color: var(--accent); border-bottom: 1px solid var(--accent); }
+
+  /* Group nav (filter-style chips, no JS) */
+  .groups {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 40px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+  }
+  .groups a {
+    padding: 6px 12px; border: 1px solid var(--border); color: var(--fg3);
+    transition: color 200ms, border-color 200ms;
+  }
+  .groups a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Group head */
+  .group-h {
+    margin: 56px 0 24px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .group-h .eyebrow {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent);
+  }
+  .group-h h2 {
+    margin-top: 4px;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1; color: var(--fg1);
+  }
+  .group-h .meta {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+
+  /* Card grid — 2 across on desktop, scales down */
+  .grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    display: flex; flex-direction: column;
+    min-width: 0;
+  }
+  .card-h {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 10px; gap: 12px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3);
+  }
+  .card-h b { color: var(--fg1); font-weight: 500; }
+  .card-h a {
+    color: var(--accent); border-bottom: 1px solid transparent;
+    transition: border-color 200ms;
+  }
+  .card-h a:hover { border-bottom-color: var(--accent); }
+
+  .frame {
+    border: 1px solid var(--border-soft);
+    background: oklch(0.08 0 0);
+    overflow: hidden;
+    position: relative;
+  }
+  .frame iframe {
+    width: 700px;
+    border: 0; display: block;
+    transform-origin: top left;
+  }
+  .frame .scale {
+    width: 100%; overflow: hidden;
+  }
+
+  footer.foot {
+    margin-top: 64px; padding-top: 24px;
+    border-top: 1px solid var(--border-faint);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+  footer.foot a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer bg-noise"></div>
+
+<main>
+
+  <div class="top-bar">
+    <img src="../assets/bearified-icon.svg" alt="" />
+    <span><b>₿earified</b> · Preview Cards</span>
+    <span class="pipe">/</span>
+    <span>22 cards · 4 groups</span>
+    <span class="right">
+      <a href="../../index.html">← Home</a> &nbsp;·&nbsp;
+      <a href="../Brand%20Kit.html">Brand Kit ↗</a>
+    </span>
+  </div>
+
+  <header class="head">
+    <span class="eyebrow">03 / Previews</span>
+    <h1>EVERY CARD</h1>
+    <p class="sub">
+      Each card in <code style="color:var(--accent); background:transparent;">project/preview/</code> rendered live below.
+      Click a card header to open it fullscreen. Use these as visual references when designing — they are the source of truth
+      for each token group. <a href="../Brand%20Kit.html">Full docs ↗</a>
+    </p>
+  </header>
+
+  <div class="groups">
+    <a href="#color">Color · 3</a>
+    <a href="#type">Type · 4</a>
+    <a href="#spacing">Spacing · 4</a>
+    <a href="#components">Components · 6</a>
+    <a href="#brand">Brand · 5</a>
+  </div>
+
+  <!-- ===== COLOR ===== -->
+  <div id="color" class="group-h">
+    <div>
+      <span class="eyebrow">01 / Color</span>
+      <h2>PALETTE</h2>
+    </div>
+    <div class="meta">3 cards</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-h"><b>Mono surfaces</b> <a href="colors-mono.html">open ↗</a></div>
+      <div class="frame" data-h="260"><div class="scale" style="height:260px;"><iframe loading="lazy" src="colors-mono.html" scrolling="no" style="height:260px;" title="Mono surfaces"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Accent · Bearified orange</b> <a href="colors-accent.html">open ↗</a></div>
+      <div class="frame" data-h="260"><div class="scale" style="height:260px;"><iframe loading="lazy" src="colors-accent.html" scrolling="no" style="height:260px;" title="Accent"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Signal · Bloomberg /org</b> <a href="colors-signal.html">open ↗</a></div>
+      <div class="frame" data-h="260"><div class="scale" style="height:260px;"><iframe loading="lazy" src="colors-signal.html" scrolling="no" style="height:260px;" title="Signal palette"></iframe></div></div>
+    </div>
+  </div>
+
+  <!-- ===== TYPE ===== -->
+  <div id="type" class="group-h">
+    <div>
+      <span class="eyebrow">02 / Type</span>
+      <h2>TYPOGRAPHY</h2>
+    </div>
+    <div class="meta">4 cards · three families</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-h"><b>Type scale</b> <a href="type-scale.html">open ↗</a></div>
+      <div class="frame" data-h="340"><div class="scale" style="height:340px;"><iframe loading="lazy" src="type-scale.html" scrolling="no" style="height:340px;" title="Type scale"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Display · Bebas Neue</b> <a href="type-display.html">open ↗</a></div>
+      <div class="frame" data-h="220"><div class="scale" style="height:220px;"><iframe loading="lazy" src="type-display.html" scrolling="no" style="height:220px;" title="Display"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Body · IBM Plex Sans</b> <a href="type-body.html">open ↗</a></div>
+      <div class="frame" data-h="250"><div class="scale" style="height:250px;"><iframe loading="lazy" src="type-body.html" scrolling="no" style="height:250px;" title="Body"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Mono labels · IBM Plex Mono</b> <a href="type-mono.html">open ↗</a></div>
+      <div class="frame" data-h="240"><div class="scale" style="height:240px;"><iframe loading="lazy" src="type-mono.html" scrolling="no" style="height:240px;" title="Mono labels"></iframe></div></div>
+    </div>
+  </div>
+
+  <!-- ===== SPACING ===== -->
+  <div id="spacing" class="group-h">
+    <div>
+      <span class="eyebrow">03 / Spacing</span>
+      <h2>SCALE &amp; GEOMETRY</h2>
+    </div>
+    <div class="meta">4 cards · zero radius</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-h"><b>Spacing scale</b> <a href="spacing-scale.html">open ↗</a></div>
+      <div class="frame" data-h="360"><div class="scale" style="height:360px;"><iframe loading="lazy" src="spacing-scale.html" scrolling="no" style="height:360px;" title="Spacing scale"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Borders &amp; depth</b> <a href="spacing-borders.html">open ↗</a></div>
+      <div class="frame" data-h="220"><div class="scale" style="height:220px;"><iframe loading="lazy" src="spacing-borders.html" scrolling="no" style="height:220px;" title="Borders"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Radii · zero by default</b> <a href="spacing-radii.html">open ↗</a></div>
+      <div class="frame" data-h="220"><div class="scale" style="height:220px;"><iframe loading="lazy" src="spacing-radii.html" scrolling="no" style="height:220px;" title="Radii"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Layout · gutters + rail</b> <a href="spacing-layout.html">open ↗</a></div>
+      <div class="frame" data-h="320"><div class="scale" style="height:320px;"><iframe loading="lazy" src="spacing-layout.html" scrolling="no" style="height:320px;" title="Layout"></iframe></div></div>
+    </div>
+  </div>
+
+  <!-- ===== COMPONENTS ===== -->
+  <div id="components" class="group-h">
+    <div>
+      <span class="eyebrow">04 / Components</span>
+      <h2>PRIMITIVES</h2>
+    </div>
+    <div class="meta">6 cards</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-h"><b>Buttons · CTA</b> <a href="components-buttons.html">open ↗</a></div>
+      <div class="frame" data-h="240"><div class="scale" style="height:240px;"><iframe loading="lazy" src="components-buttons.html" scrolling="no" style="height:240px;" title="Buttons"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Signal card</b> <a href="components-signal-card.html">open ↗</a></div>
+      <div class="frame" data-h="300"><div class="scale" style="height:300px;"><iframe loading="lazy" src="components-signal-card.html" scrolling="no" style="height:300px;" title="Signal card"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Form inputs</b> <a href="components-inputs.html">open ↗</a></div>
+      <div class="frame" data-h="320"><div class="scale" style="height:320px;"><iframe loading="lazy" src="components-inputs.html" scrolling="no" style="height:320px;" title="Inputs"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Side nav</b> <a href="components-side-nav.html">open ↗</a></div>
+      <div class="frame" data-h="340"><div class="scale" style="height:340px;"><iframe loading="lazy" src="components-side-nav.html" scrolling="no" style="height:340px;" title="Side nav"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Highlight text</b> <a href="components-highlight.html">open ↗</a></div>
+      <div class="frame" data-h="360"><div class="scale" style="height:360px;"><iframe loading="lazy" src="components-highlight.html" scrolling="no" style="height:360px;" title="Highlight text"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>SplitFlap tile</b> <a href="components-splitflap.html">open ↗</a></div>
+      <div class="frame" data-h="220"><div class="scale" style="height:220px;"><iframe loading="lazy" src="components-splitflap.html" scrolling="no" style="height:220px;" title="SplitFlap"></iframe></div></div>
+    </div>
+  </div>
+
+  <!-- ===== BRAND ===== -->
+  <div id="brand" class="group-h">
+    <div>
+      <span class="eyebrow">05 / Brand</span>
+      <h2>MARK &amp; VOICE</h2>
+    </div>
+    <div class="meta">5 cards</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-h"><b>Logo &amp; mark</b> <a href="brand-logo.html">open ↗</a></div>
+      <div class="frame" data-h="240"><div class="scale" style="height:240px;"><iframe loading="lazy" src="brand-logo.html" scrolling="no" style="height:240px;" title="Logo"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Voice · tagline lockup</b> <a href="brand-tagline.html">open ↗</a></div>
+      <div class="frame" data-h="300"><div class="scale" style="height:300px;"><iframe loading="lazy" src="brand-tagline.html" scrolling="no" style="height:300px;" title="Tagline"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Iconography · Lucide</b> <a href="brand-iconography.html">open ↗</a></div>
+      <div class="frame" data-h="260"><div class="scale" style="height:260px;"><iframe loading="lazy" src="brand-iconography.html" scrolling="no" style="height:260px;" title="Iconography"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Agent avatars</b> <a href="brand-avatars.html">open ↗</a></div>
+      <div class="frame" data-h="260"><div class="scale" style="height:260px;"><iframe loading="lazy" src="brand-avatars.html" scrolling="no" style="height:260px;" title="Avatars"></iframe></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><b>Backgrounds · grid · noise · blueprint</b> <a href="brand-backgrounds.html">open ↗</a></div>
+      <div class="frame" data-h="280"><div class="scale" style="height:280px;"><iframe loading="lazy" src="brand-backgrounds.html" scrolling="no" style="height:280px;" title="Backgrounds"></iframe></div></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>© 2026 ₿earified · <a href="../../index.html">home</a> · <a href="../Brand%20Kit.html">brand kit</a></p>
+    <p>Verified builds. Battle-tested code.</p>
+  </footer>
+
+</main>
+
+<script>
+  // Scale each iframe so its 700px design width fits its container.
+  // Cards are designed at width=700px; we shrink them via CSS transform.
+  function rescaleFrames() {
+    document.querySelectorAll(".frame").forEach((frame) => {
+      const iframe = frame.querySelector("iframe");
+      const scaleHost = frame.querySelector(".scale");
+      const h = parseInt(frame.dataset.h, 10) || 260;
+      const containerW = frame.clientWidth;
+      const designW = 700;
+      const scale = Math.min(1, containerW / designW);
+      iframe.style.width = designW + "px";
+      iframe.style.height = h + "px";
+      iframe.style.transform = `scale(${scale})`;
+      scaleHost.style.height = (h * scale) + "px";
+    });
+  }
+  window.addEventListener("resize", rescaleFrames);
+  requestAnimationFrame(rescaleFrames);
+  setTimeout(rescaleFrames, 100);
+</script>
+
+</body>
+</html>

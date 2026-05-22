@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<title>₿earified · Brand Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="icon" type="image/svg+xml" href="assets/bearified-icon.svg" />
+
+<style>
+  /* ===== Page chrome ===== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg1); }
+  body { font-family: var(--font-sans); overflow-x: hidden; }
+  ::selection { background: var(--accent); color: var(--accent-fg); }
+
+  /* Backgrounds */
+  .bg-fixed { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.20 0 0) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.20 0 0) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.25;
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04; mix-blend-mode: overlay;
+  }
+
+  /* ===== Side nav ===== */
+  .side-nav {
+    position: fixed; left: 0; top: 0; height: 100vh; width: 200px;
+    z-index: 50; border-right: 1px solid var(--border-soft);
+    background: oklch(0.08 0 0 / 0.85); backdrop-filter: blur(8px);
+    display: flex; flex-direction: column;
+  }
+  .side-nav .brand {
+    padding: 24px 24px 24px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .side-nav .brand img { width: 24px; height: 24px; }
+  .side-nav .brand b {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: 20px; letter-spacing: 0.02em; line-height: 1;
+  }
+  .side-nav .brand b i { font-style: normal; color: var(--accent); }
+  .side-nav .brand .v {
+    margin-left: auto;
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+  .side-nav ul {
+    list-style: none; padding: 16px 0; flex: 1; overflow-y: auto;
+  }
+  .side-nav li a {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 8px 24px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--fg3); transition: color 200ms, background 200ms;
+    border-left: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .side-nav li a .n { color: var(--accent); width: 20px; flex-shrink: 0; }
+  .side-nav li a:hover { color: var(--fg1); background: oklch(0.10 0 0); }
+  .side-nav li a.is-active { color: var(--fg1); border-left-color: var(--accent); background: oklch(0.10 0 0); }
+  .side-nav .foot {
+    padding: 16px 24px; border-top: 1px solid var(--border-soft);
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+    line-height: 1.7;
+  }
+  .side-nav .foot a { color: var(--fg2); transition: color 200ms; }
+  .side-nav .foot a:hover { color: var(--accent); }
+
+  /* ===== Layout ===== */
+  main { position: relative; z-index: 1; margin-left: 200px; }
+  @media (max-width: 900px) {
+    .side-nav { position: relative; width: 100%; height: auto; }
+    .side-nav ul { display: flex; flex-wrap: wrap; padding: 8px 16px; gap: 4px; }
+    .side-nav li a { padding: 6px 10px; border-left: 0; border-bottom: 2px solid transparent; }
+    .side-nav li a.is-active { border-left: 0; border-bottom-color: var(--accent); }
+    .side-nav .foot { display: none; }
+    main { margin-left: 0; }
+  }
+
+  section { padding: 96px 64px; max-width: 1280px; }
+  @media (max-width: 720px) { section { padding: 64px 24px; } }
+  section + section { border-top: 1px solid var(--border-soft); }
+  section[data-screen-label]::before { content: ""; display: block; height: 0; }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--accent);
+  }
+  h2.sec {
+    margin-top: 16px;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1; letter-spacing: -0.005em;
+    color: var(--fg1);
+  }
+  .lede {
+    margin-top: 24px; max-width: 640px;
+    font-family: var(--font-sans); font-size: 16px;
+    line-height: 1.6; color: var(--fg2);
+  }
+  .sec-head { margin-bottom: 64px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 88vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 64px; padding-bottom: 64px;
+    position: relative;
+  }
+  .hero .mono-row {
+    display: flex; gap: 18px; align-items: center;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--fg3);
+    margin-bottom: 24px;
+  }
+  .hero .mono-row .dot { width: 6px; height: 6px; background: #00ff88; border-radius: 9999px; box-shadow: 0 0 8px #00ff88; }
+  .hero .mono-row .pipe { color: var(--border); }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(4rem, 13vw, 12rem); line-height: 0.92;
+    letter-spacing: -0.01em; color: var(--fg1);
+  }
+  .hero h1 i { font-style: normal; color: var(--accent); }
+  .hero .sub {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(1.25rem, 2.5vw, 2rem); letter-spacing: 0.02em;
+    color: oklch(0.55 0 0 / 0.6); margin-top: 8px;
+  }
+  .hero .desc {
+    margin-top: 40px; max-width: 38rem;
+    font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--fg3);
+  }
+  .hero .ctas { margin-top: 56px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 14px 24px;
+    border: 1px solid oklch(0.95 0 0 / 0.20);
+    color: var(--fg1); text-decoration: none;
+    font-family: var(--font-mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    transition: border-color 200ms, color 200ms;
+    background: transparent; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .btn.primary:hover { background: oklch(0.75 0.20 45); border-color: oklch(0.75 0.20 45); color: var(--accent-fg); }
+  .btn .chev { transition: transform 400ms ease-in-out; }
+  .btn:hover .chev { transform: rotate(45deg); }
+  .hero .stamp {
+    position: absolute; bottom: 32px; right: 32px;
+    border: 1px solid var(--border); padding: 8px 14px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+
+  /* ===== Token rows ===== */
+  .token-row {
+    display: grid; grid-template-columns: 56px 1fr auto auto;
+    gap: 16px; align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-faint);
+  }
+  .token-row .sw {
+    width: 48px; height: 48px;
+    border: 1px solid var(--border-faint);
+  }
+  .token-row .nm {
+    font-family: var(--font-mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--fg1);
+  }
+  .token-row .role {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--fg3); margin-top: 2px;
+  }
+  .token-row .v {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--fg2); font-variant-numeric: tabular-nums;
+  }
+  .copy-btn {
+    background: transparent; border: 1px solid var(--border); cursor: pointer;
+    padding: 6px 10px;
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: var(--fg3); transition: color 200ms, border-color 200ms, background 200ms;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .copy-btn.copied { color: #00ff88; border-color: #00ff88; }
+
+  /* Two-column inside a section */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; gap: 32px; } }
+  .col-h {
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--fg3); margin-bottom: 16px;
+  }
+
+  /* ===== Color palette swatches ===== */
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); }
+  @media (max-width: 720px) { .swatch-grid { grid-template-columns: repeat(2, 1fr); } }
+  .swatch {
+    aspect-ratio: 4/3;
+    padding: 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; transition: outline 150ms;
+    outline: 0 solid transparent;
+    position: relative;
+  }
+  .swatch:hover { outline: 1px solid var(--accent); outline-offset: -1px; z-index: 2; }
+  .swatch .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+  }
+  .swatch .bot {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: lowercase; font-variant-numeric: tabular-nums;
+  }
+  .swatch .role { opacity: 0.6; }
+  .swatch.dark { color: var(--fg1); }
+  .swatch.light { color: oklch(0.08 0 0); }
+
+  /* ===== Type specimen ===== */
+  .specimen {
+    border: 1px solid var(--border-soft);
+    padding: 32px; margin-bottom: 24px;
+    background: oklch(0.10 0 0);
+  }
+  .specimen .meta {
+    display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 18px;
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3);
+  }
+  .specimen .meta b { color: var(--fg1); font-weight: 500; }
+  .specimen .sample-display {
+    font-family: var(--font-display); font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95; letter-spacing: -0.01em; color: var(--fg1);
+  }
+  .specimen .sample-display i { font-style: normal; color: var(--accent); }
+  .specimen .sample-body {
+    font-family: var(--font-sans); font-size: 22px; line-height: 1.5;
+    color: var(--fg1); max-width: 640px;
+  }
+  .specimen .sample-mono {
+    font-family: var(--font-mono); font-size: 14px;
+    color: var(--fg2); line-height: 1.7;
+  }
+
+  /* ===== Spacing visual ===== */
+  .spc-row { display: grid; grid-template-columns: 90px 1fr 80px; gap: 16px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-faint); }
+  .spc-row .k { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3); }
+  .spc-row .bar { height: 12px; background: var(--accent); }
+  .spc-row .v { font-family: var(--font-mono); font-size: 11px; color: var(--fg2); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ===== Card grid (Components + Brand) ===== */
+  .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 900px) { .card-grid { grid-template-columns: minmax(0, 1fr); } }
+  .card-wrap { display: flex; flex-direction: column; min-width: 0; }
+  .card-wrap .h {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3);
+  }
+  .card-wrap .h b { color: var(--fg1); font-weight: 500; }
+  .card-frame {
+    border: 1px solid var(--border-soft);
+    background: oklch(0.08 0 0);
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .card-frame iframe {
+    border: 0; display: block;
+    transform-origin: top left;
+  }
+  .card-frame .scale {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ===== Voice / DO-DON'T ===== */
+  .voice {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border-soft); border: 1px solid var(--border-soft);
+  }
+  @media (max-width: 720px) { .voice { grid-template-columns: 1fr; } }
+  .voice .col {
+    background: oklch(0.10 0 0); padding: 24px;
+  }
+  .voice .col h4 {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 16px;
+  }
+  .voice .col.do h4   { color: #00ff88; }
+  .voice .col.dont h4 { color: #ff3b3b; }
+  .voice ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .voice li {
+    font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--fg2);
+  }
+  .voice li::before {
+    content: attr(data-mark);
+    display: inline-block; margin-right: 10px;
+    font-family: var(--font-mono); font-size: 11px;
+  }
+  .voice .col.do li::before   { color: #00ff88; }
+  .voice .col.dont li::before { color: #ff3b3b; }
+
+  /* ===== Downloads ===== */
+  .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); }
+  @media (max-width: 720px) { .downloads { grid-template-columns: 1fr; } }
+  .dl {
+    background: oklch(0.10 0 0); padding: 24px;
+    display: flex; flex-direction: column; gap: 12px;
+    text-decoration: none; color: inherit;
+    transition: background 200ms;
+    min-height: 200px;
+    justify-content: space-between;
+  }
+  .dl:hover { background: oklch(0.12 0 0); }
+  .dl .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .dl .top .n {
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent);
+  }
+  .dl .top .ext {
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg3);
+  }
+  .dl .ico { width: 56px; height: 56px; align-self: flex-start; color: var(--fg1); }
+  .dl .ico img { width: 100%; height: 100%; object-fit: contain; }
+  .dl h4 {
+    font-family: var(--font-display); font-size: 26px; line-height: 1; color: var(--fg1);
+    transition: color 300ms;
+  }
+  .dl:hover h4 { color: var(--accent); }
+  .dl p {
+    font-family: var(--font-mono); font-size: 11px; line-height: 1.6; color: var(--fg3);
+  }
+  .dl .row {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+  .dl .row svg { width: 14px; height: 14px; }
+
+  /* ===== Footer ===== */
+  footer.foot {
+    padding: 48px 64px; border-top: 1px solid var(--border-soft);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+  footer.foot a { color: var(--fg2); }
+  footer.foot a:hover { color: var(--accent); }
+
+  /* ===== Snippet drawers (Components section) ===== */
+  .snip {
+    border: 1px solid var(--border-soft);
+    background: oklch(0.10 0 0);
+    margin-bottom: 12px;
+  }
+  .snip-h {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-faint);
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+  .snip-nm { color: var(--fg1); font-weight: 500; letter-spacing: 0.2em; }
+  .snip pre {
+    font-family: var(--font-mono); font-size: 12px;
+    line-height: 1.6; color: var(--fg1);
+    padding: 18px 16px;
+    overflow-x: auto;
+    background: transparent;
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+  }
+  .snip pre::-webkit-scrollbar { height: 8px; }
+  .snip pre::-webkit-scrollbar-thumb { background: oklch(0.20 0 0); }
+
+  /* Toast for copy feedback */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(40px);
+    background: oklch(0.08 0 0); border: 1px solid var(--accent);
+    padding: 10px 18px; z-index: 100;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--accent);
+    opacity: 0; pointer-events: none;
+    transition: opacity 200ms, transform 200ms;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+
+</head>
+<body>
+
+<div class="bg-fixed bg-grid"></div>
+<div class="bg-fixed bg-noise"></div>
+
+<nav class="side-nav">
+  <div class="brand">
+    <img src="assets/bearified-icon.svg" alt="" />
+    <b><i>₿</i>EARIFIED</b>
+    <span class="v">v1</span>
+  </div>
+  <ul>
+    <li><a href="#hero"      data-anchor="hero"><span class="n">00</span><span>Index</span></a></li>
+    <li><a href="#brand"     data-anchor="brand"><span class="n">01</span><span>Brand</span></a></li>
+    <li><a href="#color"     data-anchor="color"><span class="n">02</span><span>Color</span></a></li>
+    <li><a href="#type"      data-anchor="type"><span class="n">03</span><span>Type</span></a></li>
+    <li><a href="#spacing"   data-anchor="spacing"><span class="n">04</span><span>Spacing</span></a></li>
+    <li><a href="#components"data-anchor="components"><span class="n">05</span><span>Components</span></a></li>
+    <li><a href="#voice"     data-anchor="voice"><span class="n">06</span><span>Voice</span></a></li>
+    <li><a href="#assets"    data-anchor="assets"><span class="n">07</span><span>Assets</span></a></li>
+    <li><a href="#kit"       data-anchor="kit"><span class="n">08</span><span>UI Kit</span></a></li>
+    <li><a href="#downloads" data-anchor="downloads"><span class="n">09</span><span>Downloads</span></a></li>
+  </ul>
+  <div class="foot">
+    <a href="../index.html">← Home</a><br/>
+    <a href="org/index.html" style="color:var(--accent);">/org terminal ↗</a><br/>
+    <a href="ui_kits/bearified-interface/index.html">UI kit ↗</a><br/>
+    <a href="https://github.com/Alex-Alaniz/bearified-interface" target="_blank" rel="noopener">github ↗</a><br/>
+    <a href="https://bearified.co" target="_blank" rel="noopener">bearified.co ↗</a><br/>
+    <span style="color:var(--fg3); display:inline-block; margin-top:8px;">© 2026 ₿earified</span>
+  </div>
+</nav>
+
+<main>
+
+<!-- 00 HERO -->
+<section id="hero" class="hero" data-screen-label="00 Index">
+  <div class="mono-row">
+    <span class="dot"></span>
+    <span>Brand Kit · v1</span>
+    <span class="pipe">/</span>
+    <span>Live · 2026</span>
+    <span class="pipe">/</span>
+    <span>Dark · Mono · Editorial</span>
+  </div>
+  <h1><i>₿</i>EARIFIED</h1>
+  <div class="sub">Design System &amp; Brand Kit</div>
+  <p class="desc">
+    The canonical reference for every Bearified surface — web, mobile, blockchain, and AI products.
+    Tokens, type, components, voice. Verified. Battle-tested.
+  </p>
+  <div class="ctas">
+    <a class="btn primary" href="#downloads">
+      <span>Download Kit</span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 27 27" fill="currentColor"><path d="M3.86 3.86h15.43l3.77 3.78-5.54 5.52 5.33 4.35V23.14H17.5V13.17L7.66 22.98 3.89 19.2 13.93 9.2H3.86V3.86z"/></svg>
+    </a>
+    <a class="btn" href="ui_kits/bearified-interface/index.html">
+      <span>Open UI Kit</span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 27 27" fill="currentColor"><path d="M3.86 3.86h15.43l3.77 3.78-5.54 5.52 5.33 4.35V23.14H17.5V13.17L7.66 22.98 3.89 19.2 13.93 9.2H3.86V3.86z"/></svg>
+    </a>
+    <a class="btn" href="https://github.com/Alex-Alaniz/bearified-interface" target="_blank" rel="noopener">
+      <span>Source ↗</span>
+    </a>
+  </div>
+  <div class="stamp">₿earified Brand Kit / 2026</div>
+</section>
+
+<!-- 01 BRAND -->
+<section id="brand" data-screen-label="01 Brand">
+  <div class="sec-head">
+    <span class="eyebrow">01 / Brand</span>
+    <h2 class="sec">THE MARK</h2>
+    <p class="lede">
+      One glyph carries the brand: the Bitcoin "B" (U+20BF). It replaces every capital B in branded copy
+      and stands alone as the wordmark in mono. Never substitute, never decorate, never use 🐻.
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="col-h">Wordmark · on dark</div>
+      <div style="background:oklch(0.08 0 0); border:1px solid var(--border); padding:48px; display:flex; align-items:center; justify-content:center; min-height:180px;">
+        <div style="font-family:var(--font-display); font-size:72px; line-height:1; letter-spacing:0.01em;">
+          <span style="color:var(--accent);">₿</span><span style="color:var(--fg1)">EARIFIED</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="col-h">Wordmark · on light</div>
+      <div style="background:oklch(0.97 0 0); border:1px solid var(--border); padding:48px; display:flex; align-items:center; justify-content:center; min-height:180px;">
+        <div style="font-family:var(--font-display); font-size:72px; line-height:1; letter-spacing:0.01em;">
+          <span style="color:var(--accent);">₿</span><span style="color:oklch(0.08 0 0)">EARIFIED</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="col-h">Icon · brand mark</div>
+      <div style="background:oklch(0.08 0 0); border:1px solid var(--border); padding:32px; display:flex; align-items:center; justify-content:center; min-height:180px;">
+        <img src="assets/bearified-icon.svg" alt="" style="width:120px; height:120px;" />
+      </div>
+    </div>
+    <div>
+      <div class="col-h">Glyph · U+20BF</div>
+      <div style="background:var(--accent); border:1px solid var(--accent); padding:32px; display:flex; align-items:center; justify-content:center; min-height:180px;">
+        <span style="font-family:var(--font-display); font-size:160px; line-height:0.85; color:var(--accent-fg);">₿</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 COLOR -->
+<section id="color" data-screen-label="02 Color">
+  <div class="sec-head">
+    <span class="eyebrow">02 / Color</span>
+    <h2 class="sec">PALETTE</h2>
+    <p class="lede">
+      Surfaces are OKLCH mono — perceptually-uniform steps from page (L 0.08) to border (L 0.25).
+      One chromatic hue: Bearified orange. Bloomberg signal colors are scoped to <code style="color:var(--accent); background:transparent; padding:0;">/org</code> dashboards.
+      Click any swatch to copy.
+    </p>
+  </div>
+
+  <div style="margin-bottom:48px;">
+    <div class="col-h">Surfaces · zero chroma</div>
+    <div class="swatch-grid">
+      <div class="swatch dark" style="background:oklch(0.08 0 0)" data-copy="oklch(0.08 0 0)"><div class="top"><span>bg</span><span class="role">page</span></div><div class="bot">oklch(0.08 0 0)</div></div>
+      <div class="swatch dark" style="background:oklch(0.10 0 0)" data-copy="oklch(0.10 0 0)"><div class="top"><span>overlay</span><span class="role">popover · nav</span></div><div class="bot">oklch(0.10 0 0)</div></div>
+      <div class="swatch dark" style="background:oklch(0.12 0 0)" data-copy="oklch(0.12 0 0)"><div class="top"><span>card</span><span class="role">elevated</span></div><div class="bot">oklch(0.12 0 0)</div></div>
+      <div class="swatch dark" style="background:oklch(0.18 0 0)" data-copy="oklch(0.18 0 0)"><div class="top"><span>secondary</span><span class="role">chip · pill</span></div><div class="bot">oklch(0.18 0 0)</div></div>
+      <div class="swatch dark" style="background:oklch(0.20 0 0)" data-copy="oklch(0.20 0 0)"><div class="top"><span>input</span><span class="role">form fields</span></div><div class="bot">oklch(0.20 0 0)</div></div>
+      <div class="swatch dark" style="background:oklch(0.25 0 0)" data-copy="oklch(0.25 0 0)"><div class="top"><span>border</span><span class="role">hairline</span></div><div class="bot">oklch(0.25 0 0)</div></div>
+      <div class="swatch light" style="background:oklch(0.85 0 0)" data-copy="oklch(0.85 0 0)"><div class="top"><span>fg2</span><span class="role">secondary text</span></div><div class="bot">oklch(0.85 0 0)</div></div>
+      <div class="swatch light" style="background:oklch(0.95 0 0)" data-copy="oklch(0.95 0 0)"><div class="top"><span>fg1</span><span class="role">primary text</span></div><div class="bot">oklch(0.95 0 0)</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="col-h">Accent · Bearified orange (the only chromatic hue)</div>
+      <div class="swatch-grid" style="grid-template-columns: 1fr;">
+        <div class="swatch light" style="background:oklch(0.70 0.20 45); aspect-ratio: 5/2;" data-copy="oklch(0.70 0.20 45)">
+          <div class="top"><span>accent</span><span class="role">#f97316</span></div>
+          <div class="bot">oklch(0.70 0.20 45)</div>
+        </div>
+      </div>
+      <div class="token-row" style="border-bottom:0; padding-top:16px;">
+        <div class="sw" style="background:oklch(0.70 0.20 45 / 0.60);"></div>
+        <div><div class="nm">accent / 60</div><div class="role">dividers · sweep underline</div></div>
+        <div class="v">oklch(.7 .2 45 / .60)</div>
+        <button class="copy-btn" data-copy="oklch(0.70 0.20 45 / 0.60)">Copy</button>
+      </div>
+      <div class="token-row" style="border-bottom:0;">
+        <div class="sw" style="background:oklch(0.70 0.20 45 / 0.20);"></div>
+        <div><div class="nm">accent / 20</div><div class="role">scramble flash</div></div>
+        <div class="v">oklch(.7 .2 45 / .20)</div>
+        <button class="copy-btn" data-copy="oklch(0.70 0.20 45 / 0.20)">Copy</button>
+      </div>
+      <div class="token-row" style="border-bottom:0;">
+        <div class="sw" style="background:oklch(0.70 0.20 45 / 0.05); border-color:var(--accent-line);"></div>
+        <div><div class="nm">accent / 05</div><div class="role">hover depth shadow</div></div>
+        <div class="v">oklch(.7 .2 45 / .05)</div>
+        <button class="copy-btn" data-copy="oklch(0.70 0.20 45 / 0.05)">Copy</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-h">Signal · Bloomberg terminal · /org only</div>
+      <div class="swatch-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="swatch light" style="background:#00ff88;" data-copy="#00ff88"><div class="top"><span>up</span><span class="role">revenue · profit</span></div><div class="bot">#00ff88</div></div>
+        <div class="swatch light" style="background:#ff3b3b;" data-copy="#ff3b3b"><div class="top"><span>down</span><span class="role">expense · loss</span></div><div class="bot">#ff3b3b</div></div>
+        <div class="swatch light" style="background:#eab308;" data-copy="#eab308"><div class="top"><span>$BEARCO</span><span class="role">token yellow</span></div><div class="bot">#eab308</div></div>
+        <div class="swatch dark" style="background:#8d99ae;" data-copy="#8d99ae"><div class="top"><span>terminal</span><span class="role">mono label</span></div><div class="bot">#8d99ae</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TYPE -->
+<section id="type" data-screen-label="03 Type">
+  <div class="sec-head">
+    <span class="eyebrow">03 / Type</span>
+    <h2 class="sec">TYPOGRAPHY</h2>
+    <p class="lede">
+      Three families. Bebas Neue carries all display. IBM Plex Sans does body text. IBM Plex Mono labels everything else —
+      eyebrows, timestamps, status, fine print. The mono-label idiom (uppercase + 0.3em tracking) is the system's connective tissue.
+    </p>
+  </div>
+
+  <div class="specimen">
+    <div class="meta"><span><b>Bebas Neue</b> 400</span><span><b>Display</b></span><span>96px / 0.95 / -0.01em</span></div>
+    <div class="sample-display"><i>₿</i>EARIFIED</div>
+  </div>
+
+  <div class="specimen">
+    <div class="meta"><span><b>IBM Plex Sans</b> 400 / 500 / 600 / 700</span><span><b>Body</b></span><span>15px / 1.6</span></div>
+    <div class="sample-body">
+      We build verified, battle-tested software that performs. Engineering solutions from concept to deployment.
+    </div>
+    <div style="display:flex; gap:14px; margin-top:24px; flex-wrap:wrap;">
+      <span style="font-family:var(--font-sans); font-weight:400; padding:6px 12px; border:1px solid var(--border);">Regular 400</span>
+      <span style="font-family:var(--font-sans); font-weight:500; padding:6px 12px; border:1px solid var(--border);">Medium 500</span>
+      <span style="font-family:var(--font-sans); font-weight:600; padding:6px 12px; border:1px solid var(--border);">Semibold 600</span>
+      <span style="font-family:var(--font-sans); font-weight:700; padding:6px 12px; border:1px solid var(--border);">Bold 700</span>
+    </div>
+  </div>
+
+  <div class="specimen">
+    <div class="meta"><span><b>IBM Plex Mono</b> 400 / 500</span><span><b>Labels &amp; data</b></span><span>10–14px · uppercase · 0.3em tracking</span></div>
+    <div class="sample-mono">
+      <div style="color:var(--accent); text-transform:uppercase; letter-spacing:0.3em; font-size:10px;">01 / Updates</div>
+      <div style="text-transform:uppercase; letter-spacing:0.3em; font-size:10px; color:var(--fg3); margin-top:6px;">No. 04 &nbsp;·&nbsp; 2026.03.05</div>
+      <div style="margin-top:14px; font-variant-numeric: tabular-nums; color:var(--fg1);">$38,141.20 &nbsp;·&nbsp; 44.7x &nbsp;·&nbsp; $91.88/hr</div>
+      <div style="margin-top:14px; color:var(--fg2);">// Inline code · function returns truth</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 SPACING -->
+<section id="spacing" data-screen-label="04 Spacing">
+  <div class="sec-head">
+    <span class="eyebrow">04 / Spacing &amp; Geometry</span>
+    <h2 class="sec">SCALE</h2>
+    <p class="lede">
+      Zero corner radius. Squares only. The single pill in the entire system is the 1.5×1.5px nav-dot indicator.
+      Borders are always 1px — never thicker, never dashed.
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="col-h">Spacing tokens · px</div>
+      <div class="spc-row"><div class="k">space-1</div><div><div class="bar" style="width:4px;"></div></div><div class="v">4</div></div>
+      <div class="spc-row"><div class="k">space-2</div><div><div class="bar" style="width:8px;"></div></div><div class="v">8</div></div>
+      <div class="spc-row"><div class="k">space-3</div><div><div class="bar" style="width:12px;"></div></div><div class="v">12</div></div>
+      <div class="spc-row"><div class="k">space-4</div><div><div class="bar" style="width:16px;"></div></div><div class="v">16</div></div>
+      <div class="spc-row"><div class="k">space-6</div><div><div class="bar" style="width:24px;"></div></div><div class="v">24</div></div>
+      <div class="spc-row"><div class="k">space-8</div><div><div class="bar" style="width:32px;"></div></div><div class="v">32</div></div>
+      <div class="spc-row"><div class="k">space-12</div><div><div class="bar" style="width:48px;"></div></div><div class="v">48</div></div>
+      <div class="spc-row"><div class="k">space-16</div><div><div class="bar" style="width:64px;"></div></div><div class="v">64</div></div>
+      <div class="spc-row"><div class="k">space-24</div><div><div class="bar" style="width:96px;"></div></div><div class="v">96</div></div>
+      <div class="spc-row" style="border-bottom:0;"><div class="k">gutter</div><div><div class="bar" style="width:112px;"></div></div><div class="v">112</div></div>
+    </div>
+    <div>
+      <div class="col-h">Geometry · zero radius rule</div>
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+        <div>
+          <div style="width:100%; aspect-ratio: 1; background:oklch(0.18 0 0); border:1px solid var(--border); border-radius:0;"></div>
+          <div style="font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.25em; color:var(--fg3); margin-top:8px;">--radius</div>
+          <div style="font-family:var(--font-mono); font-size:10px; color:#00ff88;">✓ 0rem</div>
+        </div>
+        <div>
+          <div style="width:100%; aspect-ratio: 1; background:oklch(0.18 0 0); border:1px solid var(--border); border-radius:6px;"></div>
+          <div style="font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.25em; color:var(--fg3); margin-top:8px;">rounded-md</div>
+          <div style="font-family:var(--font-mono); font-size:10px; color:var(--accent);">✗ off-brand</div>
+        </div>
+        <div>
+          <div style="width:100%; aspect-ratio: 1; display:flex; align-items:center; justify-content:center;">
+            <div style="width:14px; height:14px; background:var(--accent); border-radius:9999px;"></div>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.25em; color:var(--fg3); margin-top:8px;">--radius-pill</div>
+          <div style="font-family:var(--font-mono); font-size:10px; color:#00ff88;">✓ nav dots only</div>
+        </div>
+      </div>
+
+      <div class="col-h" style="margin-top:48px;">Borders · always 1px</div>
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+        <div>
+          <div style="width:100%; aspect-ratio: 16/9; background:oklch(0.12 0 0); border:1px solid var(--border);"></div>
+          <div style="font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.25em; color:var(--fg3); margin-top:8px;">1px solid</div>
+        </div>
+        <div>
+          <div style="width:100%; aspect-ratio: 16/9; background:oklch(0.12 0 0); border-top:1px solid var(--border); border-left:1px solid var(--border);"></div>
+          <div style="font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.25em; color:var(--fg3); margin-top:8px;">top + left only</div>
+        </div>
+        <div>
+          <div style="width:100%; aspect-ratio: 16/9; background:oklch(0.12 0 0); border:1px solid var(--border-faint);"></div>
+          <div style="font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.25em; color:var(--fg3); margin-top:8px;">soft / 30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 COMPONENTS -->
+<section id="components" data-screen-label="05 Components">
+  <div class="sec-head">
+    <span class="eyebrow">05 / Components</span>
+    <h2 class="sec">PRIMITIVES</h2>
+    <p class="lede">
+      Live previews — every card below is the canonical pattern from the source repo, rendered with system tokens.
+      Open any card directly in <code style="color:var(--accent); background:transparent; padding:0;">preview/</code> to copy its markup.
+    </p>
+  </div>
+  <div class="card-grid" id="comp-grid">
+    <!-- populated by JS -->
+  </div>
+
+  <!-- Snippets — copy-paste-ready HTML+CSS for each canonical component. -->
+  <div style="margin-top: 64px;">
+    <div class="col-h">Snippets · copy-paste HTML + CSS · tokens via <code style="color:var(--accent); background:transparent;">colors_and_type.css</code></div>
+
+    <div class="snip">
+      <div class="snip-h">
+        <span class="snip-nm">Button · CTA with bitmap chevron</span>
+        <button class="copy-btn copy-pre">Copy</button>
+      </div>
+<pre>&lt;a class="cta" href="#"&gt;
+  &lt;span&gt;View Projects&lt;/span&gt;
+  &lt;svg class="cta-chev" width="14" height="14" viewBox="0 0 27 27" fill="currentColor"&gt;
+    &lt;path d="M3.86 3.86h15.43l3.77 3.78-5.54 5.52 5.33 4.35V23.14H17.5V13.17L7.66 22.98 3.89 19.2 13.93 9.2H3.86V3.86z"/&gt;
+  &lt;/svg&gt;
+&lt;/a&gt;
+
+&lt;style&gt;
+.cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 24px;
+  border: 1px solid oklch(0.95 0 0 / 0.20);
+  color: var(--fg1); text-decoration: none;
+  font-family: var(--font-mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.25em;
+  transition: border-color 200ms, color 200ms;
+}
+.cta:hover { border-color: var(--accent); color: var(--accent); }
+.cta-chev { transition: transform 400ms ease-in-out; }
+.cta:hover .cta-chev { transform: rotate(45deg); }
+&lt;/style&gt;</pre>
+    </div>
+
+    <div class="snip">
+      <div class="snip-h">
+        <span class="snip-nm">Signal Card · asymmetric border + torn-top + corner fold</span>
+        <button class="copy-btn copy-pre">Copy</button>
+      </div>
+<pre>&lt;article class="signal"&gt;
+  &lt;div class="signal-torn"&gt;&lt;/div&gt;
+  &lt;div class="signal-top"&gt;&lt;span&gt;No. 01&lt;/span&gt;&lt;time&gt;2026.03.05&lt;/time&gt;&lt;/div&gt;
+  &lt;h3 class="signal-title"&gt;OpenClaws Live&lt;/h3&gt;
+  &lt;div class="signal-rule"&gt;&lt;/div&gt;
+  &lt;p class="signal-note"&gt;Managed AI assistants with 1000+ integrations.&lt;/p&gt;
+  &lt;div class="signal-fold"&gt;&lt;/div&gt;
+&lt;/article&gt;
+
+&lt;style&gt;
+.signal {
+  position: relative; width: 320px; padding: 32px;
+  background: oklch(0.12 0 0);
+  border-top: 1px solid oklch(0.25 0 0 / 0.5);
+  border-left: 1px solid oklch(0.25 0 0 / 0.5);
+  transition: transform 500ms ease;
+}
+.signal:hover { transform: translateY(-8px); }
+.signal-torn {
+  position: absolute; top: -1px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, oklch(0.25 0 0 / 0.4), transparent);
+}
+.signal-top {
+  display: flex; justify-content: space-between; margin-bottom: 32px;
+  font-family: var(--font-mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3);
+}
+.signal-title {
+  font-family: var(--font-display); font-size: 36px; line-height: 1;
+  margin-bottom: 16px; color: var(--fg1);
+  transition: color 300ms;
+}
+.signal:hover .signal-title { color: var(--accent); }
+.signal-rule {
+  width: 48px; height: 1px; background: var(--accent-line);
+  margin-bottom: 24px; transition: width 500ms ease;
+}
+.signal:hover .signal-rule { width: 100%; }
+.signal-note {
+  font-family: var(--font-mono); font-size: 12px;
+  line-height: 1.65; color: var(--fg3);
+}
+.signal-fold {
+  position: absolute; bottom: 0; right: 0; width: 24px; height: 24px; overflow: hidden;
+}
+.signal-fold::after {
+  content: ""; position: absolute; bottom: 0; right: 0;
+  width: 32px; height: 32px; background: var(--bg);
+  transform: translate(50%, 50%) rotate(45deg);
+  border-top: 1px solid var(--border-soft);
+  border-left: 1px solid var(--border-soft);
+}
+&lt;/style&gt;</pre>
+    </div>
+
+    <div class="snip">
+      <div class="snip-h">
+        <span class="snip-nm">Side Nav · fixed dot indicators + slide-in labels</span>
+        <button class="copy-btn copy-pre">Copy</button>
+      </div>
+<pre>&lt;nav class="side-nav" aria-label="Section"&gt;
+  &lt;div class="side-nav-stack"&gt;
+    &lt;button class="side-nav-item is-active" aria-current="true"&gt;
+      &lt;span class="side-nav-dot"&gt;&lt;/span&gt;&lt;span class="side-nav-label"&gt;Index&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="side-nav-item"&gt;
+      &lt;span class="side-nav-dot"&gt;&lt;/span&gt;&lt;span class="side-nav-label"&gt;Updates&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;style&gt;
+.side-nav {
+  position: fixed; left: 0; top: 0; height: 100vh; width: 80px; z-index: 50;
+  display: flex; align-items: center;
+  border-right: 1px solid var(--border-soft);
+  background: oklch(0.08 0 0 / 0.8);
+  backdrop-filter: blur(6px);
+}
+.side-nav-stack { display: flex; flex-direction: column; gap: 24px; padding: 0 16px; width: 100%; }
+.side-nav-item {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+.side-nav-dot {
+  width: 6px; height: 6px; border-radius: 9999px;
+  background: oklch(0.55 0 0 / 0.4);
+  transition: transform 300ms, background 300ms;
+}
+.side-nav-item.is-active .side-nav-dot { background: var(--accent); transform: scale(1.25); }
+.side-nav-label {
+  position: absolute; left: 24px; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.2em;
+  color: var(--fg3); opacity: 0; transition: opacity 200ms, left 200ms;
+}
+.side-nav-item:hover .side-nav-label { opacity: 1; left: 32px; }
+.side-nav-item.is-active .side-nav-label { color: var(--accent); }
+&lt;/style&gt;</pre>
+    </div>
+
+    <div class="snip">
+      <div class="snip-h">
+        <span class="snip-nm">Input · focus = accent ring · square corners</span>
+        <button class="copy-btn copy-pre">Copy</button>
+      </div>
+<pre>&lt;label class="field"&gt;
+  &lt;span class="field-label"&gt;Email&lt;/span&gt;
+  &lt;input class="field-input" type="email" placeholder="alex@bearified.co" /&gt;
+&lt;/label&gt;
+
+&lt;style&gt;
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label {
+  font-family: var(--font-mono); font-size: 9px;
+  text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3);
+}
+.field-input {
+  background: oklch(0.20 0 0);
+  border: 1px solid var(--border);
+  color: var(--fg1);
+  font-family: var(--font-sans); font-size: 14px;
+  padding: 10px 12px; outline: none;
+  border-radius: 0;
+}
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px oklch(0.70 0.20 45 / 0.20);
+}
+.field-input::placeholder { color: var(--fg3); }
+&lt;/style&gt;</pre>
+    </div>
+
+    <div class="snip">
+      <div class="snip-h">
+        <span class="snip-nm">Highlight text · scaleX-0 → 1 sweep on intersect</span>
+        <button class="copy-btn copy-pre">Copy</button>
+      </div>
+<pre>&lt;h2 class="hl-line"&gt;
+  &lt;span class="hl"&gt;&lt;span&gt;VERIFIED&lt;/span&gt;&lt;/span&gt; QUALITY
+&lt;/h2&gt;
+
+&lt;style&gt;
+.hl-line {
+  font-family: var(--font-display); font-size: 60px; line-height: 1;
+  letter-spacing: -0.005em; color: var(--fg1);
+}
+.hl { position: relative; display: inline-block; }
+.hl::before {
+  content: ""; position: absolute;
+  left: -0.1em; right: -0.1em; top: 0.15em; bottom: 0.1em;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.hl.is-on::before { transform: scaleX(1); }
+.hl span { position: relative; z-index: 1; transition: color 0.6s ease; }
+.hl.is-on span { color: var(--accent-fg); }
+&lt;/style&gt;
+
+&lt;script&gt;
+// Trigger on scroll into view
+const obs = new IntersectionObserver((entries) =&gt; {
+  entries.forEach((e) =&gt; { if (e.isIntersecting) e.target.classList.add("is-on"); });
+}, { threshold: 0.5 });
+document.querySelectorAll(".hl").forEach((el) =&gt; obs.observe(el));
+&lt;/script&gt;</pre>
+    </div>
+
+    <div class="snip">
+      <div class="snip-h">
+        <span class="snip-nm">Mono label · the universal section eyebrow</span>
+        <button class="copy-btn copy-pre">Copy</button>
+      </div>
+<pre>&lt;span class="eyebrow"&gt;01 / Updates&lt;/span&gt;
+&lt;h2 class="section-title"&gt;LATEST NEWS&lt;/h2&gt;
+
+&lt;style&gt;
+.eyebrow {
+  font-family: var(--font-mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.3em;
+  color: var(--accent);
+}
+.section-title {
+  margin-top: 16px;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1; letter-spacing: -0.005em;
+  color: var(--fg1);
+}
+&lt;/style&gt;</pre>
+    </div>
+
+  </div>
+</section>
+
+<!-- 06 VOICE -->
+<section id="voice" data-screen-label="06 Voice">
+  <div class="sec-head">
+    <span class="eyebrow">06 / Voice</span>
+    <h2 class="sec">HOW WE WRITE</h2>
+    <p class="lede">
+      Engineer-editorial. Write like a build log mixed with a print broadsheet. Confident, factual,
+      no marketing sweat, no excitement marks. No emoji. Numbers lead.
+    </p>
+  </div>
+
+  <div class="voice">
+    <div class="col do">
+      <h4>✓ Do</h4>
+      <ul>
+        <li data-mark="→">"We engineer systems that perform."</li>
+        <li data-mark="→">"44.7x ROI on AI"</li>
+        <li data-mark="→">"Bearo. Crypto payments, gas-free."</li>
+        <li data-mark="→">"Available. 2026."</li>
+        <li data-mark="→">"Verified builds. Battle-tested code."</li>
+        <li data-mark="→">Use ₿ (U+20BF) for every capital B in branded copy</li>
+        <li data-mark="→">UPPERCASE + 0.3em tracking on mono labels</li>
+        <li data-mark="→">Em-dashes for clauses. Periods. No question marks unless asking.</li>
+      </ul>
+    </div>
+    <div class="col dont">
+      <h4>✗ Don't</h4>
+      <ul>
+        <li data-mark="×">"We're passionate about crafting solutions!"</li>
+        <li data-mark="×">"Massive AI efficiency gains"</li>
+        <li data-mark="×">"Welcome to Bearo, your new favorite wallet 🚀"</li>
+        <li data-mark="×">"Get in touch today!!"</li>
+        <li data-mark="×">"Empowering teams to unlock potential"</li>
+        <li data-mark="×">Emoji of any kind, including 🐻</li>
+        <li data-mark="×">Title Case Headlines Like This</li>
+        <li data-mark="×">Exclamation points. Ever.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;">
+    <div class="col-h">Canonical phrases · use verbatim</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <span class="copy-btn" data-copy="Verified builds. Battle-tested code." style="cursor:pointer;">Verified builds. Battle-tested code.</span>
+      <span class="copy-btn" data-copy="One human. 39 agents." style="cursor:pointer;">One human. 39 agents.</span>
+      <span class="copy-btn" data-copy="Software Development Agency" style="cursor:pointer;">Software Development Agency</span>
+      <span class="copy-btn" data-copy="₿earified Interface / 2026" style="cursor:pointer;">₿earified Interface / 2026</span>
+      <span class="copy-btn" data-copy="[ START BUILDING ]" style="cursor:pointer;">[ START BUILDING ]</span>
+      <span class="copy-btn" data-copy="Engineering solutions from concept to deployment." style="cursor:pointer;">Engineering solutions from concept to deployment.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ASSETS -->
+<section id="assets" data-screen-label="07 Assets">
+  <div class="sec-head">
+    <span class="eyebrow">07 / Assets</span>
+    <h2 class="sec">RAW FILES</h2>
+    <p class="lede">
+      Brand marks, blueprint backdrops, agent portraits. Right-click → Save, or use the Downloads section to grab the full kit.
+    </p>
+  </div>
+
+  <div class="card-grid" id="asset-grid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- 08 UI KIT EMBED -->
+<section id="kit" data-screen-label="08 UI Kit">
+  <div class="sec-head">
+    <span class="eyebrow">08 / UI Kit</span>
+    <h2 class="sec">LIVE DEMO</h2>
+    <p class="lede">
+      A clickable recreation of bearified.co — SideNav, Hero (SplitFlap), Signals, Work, Principles, Colophon.
+      <a href="ui_kits/bearified-interface/index.html" style="color:var(--accent); border-bottom: 1px solid var(--accent);">Open fullscreen ↗</a>
+    </p>
+  </div>
+
+  <div style="border:1px solid var(--border-soft); background:oklch(0.08 0 0); overflow:hidden;">
+    <div style="height: 32px; border-bottom: 1px solid var(--border-soft); display:flex; align-items:center; padding: 0 14px; gap:8px;">
+      <span style="width:8px; height:8px; background:#ff3b3b; border-radius:0;"></span>
+      <span style="width:8px; height:8px; background:#eab308; border-radius:0;"></span>
+      <span style="width:8px; height:8px; background:#00ff88; border-radius:0;"></span>
+      <span style="margin-left:18px; font-family:var(--font-mono); font-size:10px; color:var(--fg3); text-transform:uppercase; letter-spacing:0.25em;">ui_kits/bearified-interface/index.html</span>
+    </div>
+    <iframe
+      src="ui_kits/bearified-interface/index.html"
+      style="width:100%; height:720px; border:0; display:block; background:oklch(0.08 0 0);"
+      title="Bearified Interface UI Kit"
+      loading="lazy"
+    ></iframe>
+  </div>
+</section>
+
+<!-- 09 DOWNLOADS -->
+<section id="downloads" data-screen-label="09 Downloads">
+  <div class="sec-head">
+    <span class="eyebrow">09 / Downloads</span>
+    <h2 class="sec">GET THE KIT</h2>
+    <p class="lede">
+      Grab the artifacts you need. Tokens are CSS variables — import the stylesheet and the variables work everywhere.
+      The Skill package is a drop-in for Claude Code / Agent Skills.
+    </p>
+  </div>
+
+  <div class="downloads">
+
+    <a class="dl" href="assets/bearified-icon.svg" download>
+      <div class="top"><span class="n">01</span><span class="ext">svg</span></div>
+      <div class="ico"><img src="assets/bearified-icon.svg" alt="" /></div>
+      <h4>Brand Mark</h4>
+      <p>The ₿ glyph in mono. Auto-inverts via CSS prefers-color-scheme. Use for favicons, app icons, anywhere the mark stands alone.</p>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download SVG</span></div>
+    </a>
+
+    <a class="dl" href="colors_and_type.css" download>
+      <div class="top"><span class="n">02</span><span class="ext">css</span></div>
+      <div class="ico" style="display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:32px; color:var(--accent);">{ }</div>
+      <h4>Tokens · CSS</h4>
+      <p>Every color, type, spacing, and radius token as CSS custom properties. Drop in via <code style="color:var(--accent);">@import</code> or <code style="color:var(--accent);">&lt;link&gt;</code>.</p>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download CSS</span></div>
+    </a>
+
+    <a class="dl" href="SKILL.md" download>
+      <div class="top"><span class="n">03</span><span class="ext">md</span></div>
+      <div class="ico" style="display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:48px; color:var(--accent);">↯</div>
+      <h4>Agent Skill</h4>
+      <p>Drop the project folder into <code style="color:var(--accent);">~/.claude/skills/</code> and Claude Code can design with the brand on demand.</p>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download MD</span></div>
+    </a>
+
+    <a class="dl" href="fonts/README.md" download>
+      <div class="top"><span class="n">04</span><span class="ext">ttf · woff2</span></div>
+      <div class="ico" style="display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:56px; color:var(--fg1);">Aa</div>
+      <h4>Fonts</h4>
+      <p>IBM Plex Sans · IBM Plex Mono · Bebas Neue. All open-source via Google Fonts. Snippet inside.</p>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg><span>Read snippet</span></div>
+    </a>
+
+    <a class="dl" href="https://github.com/Alex-Alaniz/bearified-interface" target="_blank" rel="noopener">
+      <div class="top"><span class="n">05</span><span class="ext">git</span></div>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+      <h4>Source Repo</h4>
+      <p>The canonical Next.js codebase. Components, animation primitives, and the full <code style="color:var(--accent);">/org</code> Bloomberg dashboard.</p>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg><span>Open on GitHub ↗</span></div>
+    </a>
+
+    <a class="dl" href="README.md" download>
+      <div class="top"><span class="n">06</span><span class="ext">md</span></div>
+      <div class="ico" style="display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:36px; color:var(--accent);">¶</div>
+      <h4>Full README</h4>
+      <p>Brand context, content fundamentals, visual foundations, iconography, voice rules. Read this before designing.</p>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download MD</span></div>
+    </a>
+
+  </div>
+</section>
+
+<footer class="foot">
+  <p>© 2026 ₿earified. <a href="https://bearified.co" target="_blank" rel="noopener">bearified.co</a></p>
+  <p>Verified builds. Battle-tested code.</p>
+</footer>
+
+</main>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+  // ===== Click-to-copy on swatches, copy buttons, and phrase chips =====
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function flashToast(msg) {
+    toast.textContent = msg || "Copied";
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("on"), 1200);
+  }
+  document.body.addEventListener("click", async (e) => {
+    // Path A: copy-pre button reads the next <pre> in its parent .snip
+    const preBtn = e.target.closest(".copy-pre");
+    if (preBtn) {
+      const pre = preBtn.closest(".snip")?.querySelector("pre");
+      if (pre) {
+        try {
+          await navigator.clipboard.writeText(pre.textContent);
+          flashToast("Copied · snippet");
+          const original = preBtn.textContent;
+          preBtn.classList.add("copied");
+          preBtn.textContent = "✓";
+          setTimeout(() => { preBtn.classList.remove("copied"); preBtn.textContent = original; }, 1000);
+        } catch (err) {
+          flashToast("Copy failed");
+        }
+      }
+      return;
+    }
+    // Path B: anything with data-copy gets its attribute value copied
+    const t = e.target.closest("[data-copy]");
+    if (!t) return;
+    const value = t.getAttribute("data-copy");
+    try {
+      await navigator.clipboard.writeText(value);
+      flashToast(`Copied · ${value.length > 32 ? value.slice(0, 32) + "…" : value}`);
+      if (t.classList.contains("copy-btn")) {
+        const original = t.textContent;
+        t.classList.add("copied");
+        if (original.toLowerCase() === "copy") t.textContent = "✓";
+        setTimeout(() => { t.classList.remove("copied"); if (original.toLowerCase() === "copy") t.textContent = original; }, 1000);
+      }
+    } catch (err) {
+      flashToast("Copy failed");
+    }
+  });
+
+  // ===== Active-section sync in side nav =====
+  const links = document.querySelectorAll(".side-nav a[data-anchor]");
+  const sections = document.querySelectorAll("section[id]");
+  function syncActive() {
+    let active = sections[0]?.id;
+    const y = window.scrollY + window.innerHeight * 0.3;
+    sections.forEach((s) => {
+      if (s.offsetTop <= y) active = s.id;
+    });
+    links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("data-anchor") === active));
+  }
+  window.addEventListener("scroll", syncActive, { passive: true });
+  syncActive();
+
+  // ===== Embed component cards via iframes, captured at design width and scaled to fit =====
+  const COMPONENT_CARDS = [
+    { src: "preview/components-buttons.html",     name: "Buttons",       sub: "border-foreground/20 → border-accent",  h: 230 },
+    { src: "preview/components-signal-card.html", name: "Signal Card",   sub: "asymmetric border · corner fold",         h: 300 },
+    { src: "preview/components-inputs.html",      name: "Form Inputs",   sub: "focus = accent ring · toggles",           h: 280 },
+    { src: "preview/components-side-nav.html",    name: "Side Nav",      sub: "dot + slide-in label",                    h: 340 },
+    { src: "preview/components-highlight.html",   name: "Highlight Text",sub: "scaleX sweep · text flips on settle",     h: 340 },
+    { src: "preview/components-splitflap.html",   name: "SplitFlap Tile",sub: "mechanical flap · orange flash",          h: 210 },
+  ];
+  const ASSET_CARDS = [
+    { src: "preview/brand-logo.html",         name: "Brand Mark",   sub: "₿ glyph · dark/light/accent",   h: 230 },
+    { src: "preview/brand-backgrounds.html",  name: "Backgrounds",  sub: "grid · noise · blueprint",       h: 260 },
+    { src: "preview/brand-tagline.html",      name: "Tagline",      sub: "VERIFIED. BATTLE-TESTED.",       h: 300 },
+    { src: "preview/brand-iconography.html",  name: "Iconography",  sub: "Lucide + BitmapChevron",         h: 260 },
+    { src: "preview/brand-avatars.html",      name: "Avatars",      sub: "L5–L3 AI agents",                h: 250 },
+    { src: "preview/type-scale.html",         name: "Type Scale",   sub: "display → mono label",           h: 340 },
+  ];
+
+  function buildCardGrid(targetEl, items) {
+    targetEl.innerHTML = items.map((c) => `
+      <div class="card-wrap">
+        <div class="h"><b>${c.name}</b><span>${c.sub}</span></div>
+        <div class="card-frame" data-src="${c.src}" data-h="${c.h}">
+          <div class="scale" style="height:${c.h}px;">
+            <iframe loading="lazy" src="${c.src}" scrolling="no" style="height:${c.h}px;" title="${c.name}"></iframe>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+  buildCardGrid(document.getElementById("comp-grid"), COMPONENT_CARDS);
+  buildCardGrid(document.getElementById("asset-grid"), ASSET_CARDS);
+
+  // Scale each iframe so its 700px design width fits its container.
+  function rescaleFrames() {
+    document.querySelectorAll(".card-frame").forEach((frame) => {
+      const iframe = frame.querySelector("iframe");
+      const scaleHost = frame.querySelector(".scale");
+      const h = parseInt(frame.dataset.h, 10) || 260;
+      const containerW = frame.clientWidth;
+      const designW = 700;
+      const scale = Math.min(1, containerW / designW);
+      iframe.style.width = designW + "px";
+      iframe.style.height = h + "px";
+      iframe.style.transform = `scale(${scale})`;
+      iframe.style.transformOrigin = "top left";
+      scaleHost.style.height = (h * scale) + "px";
+    });
+  }
+  window.addEventListener("resize", rescaleFrames);
+  // Wait one tick so iframes mount, then scale.
+  requestAnimationFrame(rescaleFrames);
+  setTimeout(rescaleFrames, 100);
+</script>
+
+</body>
+</html>

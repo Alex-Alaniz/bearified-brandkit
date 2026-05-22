@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Colors · Bloomberg Terminal</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tile { border: 1px solid oklch(0.25 0 0); padding: 14px; background: oklch(0.10 0 0); display: flex; flex-direction: column; gap: 6px; min-height: 110px; justify-content: space-between; }
+  .tile .lbl { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; color: #8d99ae; }
+  .tile .val { font-family: var(--font-display); font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tile .sub { font-family: var(--font-mono); font-size: 9px; color: #8d99ae; opacity: 0.7; }
+  .dot { width: 6px; height: 6px; border-radius: 999px; display: inline-block; margin-right: 6px; vertical-align: middle; }
+  .dot.up   { background: #00ff88; box-shadow: 0 0 8px #00ff88; }
+  .dot.down { background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; }
+  .dot.coin { background: #eab308; box-shadow: 0 0 8px #eab308; }
+  .dot.mute { background: #8d99ae; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Signal colors · /org Bloomberg dashboards only</span>
+  <div class="grid">
+    <div class="tile">
+      <div class="lbl"><span class="dot up"></span>Revenue</div>
+      <div class="val" style="color:#00ff88; text-shadow: 0 0 20px rgba(0,255,136,0.3);">+$39,560</div>
+      <div class="sub">#00ff88 · up · profit</div>
+    </div>
+    <div class="tile">
+      <div class="lbl"><span class="dot down"></span>Expenses</div>
+      <div class="val" style="color:#ff3b3b;">-$1,418</div>
+      <div class="sub">#ff3b3b · down · cost</div>
+    </div>
+    <div class="tile">
+      <div class="lbl"><span class="dot coin"></span>$BEARCO</div>
+      <div class="val" style="color:#eab308;">$21,510</div>
+      <div class="sub">#eab308 · token</div>
+    </div>
+    <div class="tile">
+      <div class="lbl"><span class="dot mute"></span>Effective</div>
+      <div class="val" style="color:#f97316;">$91.88/hr</div>
+      <div class="sub">accent · rate · KPI</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

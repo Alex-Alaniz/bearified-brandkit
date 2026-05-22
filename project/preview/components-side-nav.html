@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Components · Side Nav</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { background: oklch(0.08 0 0); }
+  .stage {
+    position: relative;
+    width: 700px;
+    height: 320px;
+    background: oklch(0.08 0 0);
+    overflow: hidden;
+  }
+  .stage .grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(to right, oklch(0.20 0 0) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.20 0 0) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.3;
+  }
+  .nav {
+    position: absolute; left:0; top:0; bottom:0;
+    width: 80px;
+    background: oklch(0.08 0 0 / 0.8);
+    border-right: 1px solid oklch(0.25 0 0 / 0.3);
+    backdrop-filter: blur(2px);
+    display: flex; flex-direction: column; gap: 24px; justify-content: center; padding-left: 16px;
+  }
+  .item { display: flex; align-items: center; gap: 12px; position: relative; }
+  .item .dot { width: 6px; height: 6px; border-radius: 999px; background: oklch(0.55 0 0 / 0.4); transition: all 300ms; }
+  .item.on .dot { background: var(--accent); transform: scale(1.25); }
+  .item .lbl { position: absolute; left: 24px; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3); white-space: nowrap; opacity: 0; transition: all 200ms; }
+  .item.on .lbl { color: var(--accent); }
+  .item.hover .lbl { opacity: 1; left: 32px; }
+  .preview {
+    position: absolute; left: 100px; top: 24px; right: 24px;
+    color: var(--fg1);
+  }
+  .preview .eyebrow { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent); }
+  .preview h1 { font-family: var(--font-display); font-size: 60px; line-height: 0.95; margin-top: 8px; }
+  .preview p { font-family: var(--font-mono); font-size: 11px; color: var(--fg3); margin-top: 16px; max-width: 360px; line-height: 1.65; }
+</style>
+</head>
+<body>
+<div class="card" style="padding: 0;">
+  <div class="stage">
+    <div class="grid"></div>
+    <div class="nav">
+      <div class="item"><span class="dot"></span><span class="lbl">Index</span></div>
+      <div class="item on"><span class="dot"></span><span class="lbl">Updates</span></div>
+      <div class="item hover"><span class="dot"></span><span class="lbl">Projects</span></div>
+      <div class="item"><span class="dot"></span><span class="lbl">Process</span></div>
+      <div class="item"><span class="dot"></span><span class="lbl">Contact</span></div>
+    </div>
+    <div class="preview">
+      <span class="eyebrow">01 / Updates</span>
+      <h1>LATEST NEWS</h1>
+      <p>5 sections · dot indicator · hidden labels slide-in on hover · active dot scales 1.25 + accent color</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

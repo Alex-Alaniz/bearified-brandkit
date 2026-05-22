@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Components · SplitFlap Tile</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .stack { display: flex; gap: 4px; align-items: center; }
+  .tile {
+    position: relative;
+    width: 56px; height: 84px;
+    font-family: var(--font-display);
+    font-size: 80px;
+    line-height: 1;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tile.flipping { background: rgba(249,115,22,0.20); color: var(--accent); }
+  .tile::before { content:""; position: absolute; left:0; right:0; top: 50%; height: 1px; background: rgba(0,0,0,0.6); z-index: 5; }
+  .tile span { display: inline-block; transform: translateY(2px); }
+  .tile .flap {
+    position: absolute; left:0; right:0; top:0; height: 50%;
+    background: rgba(249,115,22,0.20);
+    overflow: hidden;
+    transform-origin: bottom; transform: rotateX(-45deg);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+  .tile .flap span { color: var(--accent); position: absolute; left:0; right:0; text-align: center; bottom: -42px; }
+  .legend { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">SplitFlap text · mechanical flap animation</span>
+  <div class="stack">
+    <div class="tile"><span>₿</span></div>
+    <div class="tile"><span>E</span></div>
+    <div class="tile flipping"><span>A</span><div class="flap"><span>K</span></div></div>
+    <div class="tile flipping"><span>R</span><div class="flap"><span>X</span></div></div>
+    <div class="tile flipping"><span>I</span><div class="flap"><span>Q</span></div></div>
+    <div class="tile"><span>F</span></div>
+    <div class="tile"><span>I</span></div>
+    <div class="tile"><span>E</span></div>
+    <div class="tile"><span>D</span></div>
+  </div>
+  <div class="legend">Settled tiles black/white · flipping tiles flash orange · WebAudio square-wave clack per flip · 80ms cadence</div>
+</div>
+</body>
+</html>

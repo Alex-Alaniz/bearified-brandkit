@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Type · Display</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .card { gap: 14px; }
+  .display {
+    font-family: var(--font-display);
+    font-size: 96px;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--fg1);
+  }
+  .display .b { color: var(--accent); }
+  .sub {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    color: oklch(0.55 0 0 / 0.6);
+  }
+  .meta {
+    display: flex; gap: 32px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--fg3);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+  }
+  .meta b { color: var(--fg1); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Display · Bebas Neue 400</span>
+  <div class="display"><span class="b">₿</span>EARIFIED</div>
+  <div class="sub">Software Development Agency</div>
+  <div class="meta">
+    <span><b>96px</b> &nbsp;/&nbsp; HERO</span>
+    <span><b>72px</b> &nbsp;/&nbsp; H1</span>
+    <span><b>48px</b> &nbsp;/&nbsp; H2</span>
+    <span>tight tracking · all-caps</span>
+  </div>
+</div>
+</body>
+</html>

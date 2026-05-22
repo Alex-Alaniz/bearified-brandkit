@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brand · Agent Avatars</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .agent {
+    display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  }
+  .agent .img {
+    width: 100%; aspect-ratio: 1; background: oklch(0.18 0 0);
+    background-position: center; background-size: cover;
+    border: 1px solid var(--border);
+    /* Brand rule: agent avatars are mono only, no color tinting. */
+    filter: grayscale(1) contrast(1.05);
+  }
+  .lvl { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent); }
+  .nm { font-family: var(--font-display); font-size: 18px; color: var(--fg1); line-height: 1; }
+  .ro { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg3); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Agent avatars · the 39-agent corp · L1–L5 hierarchy</span>
+  <div class="row">
+    <div class="agent">
+      <div class="img" style="background-image:url('../assets/avatars/cto.png')"></div>
+      <span class="lvl">L5</span><span class="nm">Claude CTO</span><span class="ro">Engineering</span>
+    </div>
+    <div class="agent">
+      <div class="img" style="background-image:url('../assets/avatars/cos.png')"></div>
+      <span class="lvl">L5</span><span class="nm">Chief of Staff</span><span class="ro">Operations</span>
+    </div>
+    <div class="agent">
+      <div class="img" style="background-image:url('../assets/avatars/cgo.png')"></div>
+      <span class="lvl">L5</span><span class="nm">Growth Officer</span><span class="ro">Growth</span>
+    </div>
+    <div class="agent">
+      <div class="img" style="background-image:url('../assets/avatars/hoe.png')"></div>
+      <span class="lvl">L4</span><span class="nm">Head of Eng</span><span class="ro">Director</span>
+    </div>
+    <div class="agent">
+      <div class="img" style="background-image:url('../assets/avatars/bearo-lead.png')"></div>
+      <span class="lvl">L3</span><span class="nm">Bearo Lead</span><span class="ro">iOS Engineering</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Spacing · Radii (zero)</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .row { display: flex; gap: 18px; align-items: flex-end; }
+  .tile { display:flex; flex-direction:column; gap:8px; align-items:flex-start;}
+  .box { width: 90px; height: 90px; background: oklch(0.18 0 0); border: 1px solid var(--border); }
+  .k { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3); }
+  .v { font-family: var(--font-mono); font-size: 10px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+  .x { color: var(--accent); font-family: var(--font-mono); font-size: 9px; }
+  .ok { color: #00ff88; font-family: var(--font-mono); font-size: 9px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Corner radius · zero by default · squares only</span>
+  <div class="row">
+    <div class="tile"><div class="box" style="border-radius:0"></div><div class="k">--radius · default</div><div class="v ok">✓ 0rem</div></div>
+    <div class="tile"><div class="box" style="border-radius:0; outline: 1px dashed var(--accent); outline-offset: 4px;"></div><div class="k">card surface</div><div class="v ok">✓ 0rem</div></div>
+    <div class="tile"><div class="box" style="border-radius:6px;"></div><div class="k">rounded-md</div><div class="v x">✗ off-brand</div></div>
+    <div class="tile"><div class="box" style="border-radius:9999px; height:14px; align-self:center;"></div><div class="k">--radius-pill</div><div class="v ok">✓ nav dots only</div></div>
+  </div>
+  <div class="hairline"></div>
+  <div class="k" style="line-height:1.6">
+    The only rounded shape in the entire system is the<br>
+    1.5×1.5 pixel side-nav indicator dot.
+  </div>
+</div>
+</body>
+</html>

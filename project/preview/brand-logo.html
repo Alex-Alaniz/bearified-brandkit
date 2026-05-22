@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brand · Logo &amp; Mark</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .row { display: flex; gap: 18px; align-items: stretch; }
+  .tile { background: oklch(0.12 0 0); border: 1px solid var(--border); padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .tile.inv { background: oklch(0.95 0 0); }
+  .tile .lbl { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3); }
+  .tile.inv .lbl { color: oklch(0.30 0 0); }
+  .mark { font-family: var(--font-display); font-size: 64px; line-height: 0.9; color: var(--fg1); }
+  .tile.inv .mark { color: oklch(0.08 0 0); }
+  .mark .b { color: var(--accent); }
+  .icon { width: 64px; height: 64px; }
+  .wordmark { font-family: var(--font-display); font-size: 40px; color: var(--fg1); line-height: 1; letter-spacing: 0.01em; }
+  .tile.inv .wordmark { color: oklch(0.08 0 0); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Brand mark · the ₿ glyph (U+20BF)</span>
+  <div class="row">
+    <div class="tile">
+      <span class="lbl">Mono · on dark</span>
+      <img src="../assets/bearified-icon.svg" class="icon" alt="₿" />
+      <span class="wordmark"><span class="b" style="color:var(--accent)">₿</span>EARIFIED</span>
+    </div>
+    <div class="tile inv">
+      <span class="lbl">Mono · on light</span>
+      <img src="../assets/bearified-icon.svg" class="icon" alt="₿" />
+      <span class="wordmark"><span style="color:var(--accent)">₿</span>EARIFIED</span>
+    </div>
+    <div class="tile">
+      <span class="lbl">Accent</span>
+      <div class="mark" style="font-size: 96px;"><span class="b">₿</span></div>
+      <span style="font-family:var(--font-mono); font-size:10px; color:var(--fg3); text-transform:uppercase; letter-spacing:0.25em;">U+20BF</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

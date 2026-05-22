@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Components · Buttons</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    border: 1px solid oklch(0.95 0 0 / 0.20);
+    color: var(--fg1);
+    padding: 12px 24px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 200ms, color 200ms;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.hover { border-color: var(--accent); color: var(--accent); } /* simulate */
+  .btn .chev { width: 14px; height: 14px; }
+  .btn:hover .chev { transform: rotate(45deg); }
+  .btn.hover .chev { transform: rotate(45deg); }
+  .ghost {
+    font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+    cursor: pointer; transition: color 200ms;
+  }
+  .ghost:hover { color: var(--fg1); }
+  .accent-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: var(--accent-fg);
+    padding: 10px 18px;
+    font-family: var(--font-mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    font-weight: 500;
+  }
+  .legend { display:flex; gap: 16px; font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3); }
+  .legend b { color: var(--fg1); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Buttons · hairline-bordered · uppercase mono</span>
+  <div class="row">
+    <button class="btn"><span>View Projects</span><svg class="chev" viewBox="0 0 27 27" fill="currentColor" style="transition: transform 400ms ease-in-out"><path d="M3.86 3.86h15.43l3.77 3.78-5.54 5.52 5.33 4.35V23.14H17.5V13.17L7.66 22.98 3.89 19.2 13.93 9.2H3.86V3.86z"/></svg></button>
+    <button class="btn hover"><span>Hover State</span><svg class="chev" viewBox="0 0 27 27" fill="currentColor" style="transform: rotate(45deg)"><path d="M3.86 3.86h15.43l3.77 3.78-5.54 5.52 5.33 4.35V23.14H17.5V13.17L7.66 22.98 3.89 19.2 13.93 9.2H3.86V3.86z"/></svg></button>
+    <button class="ghost">Latest Updates</button>
+  </div>
+  <div class="row">
+    <button class="accent-pill">[ START BUILDING ]</button>
+    <button class="ghost">↗ External</button>
+  </div>
+  <div class="legend"><span><b>border-foreground/20</b></span><span>→</span><span style="color:var(--accent)"><b>border-accent text-accent</b></span><span>·</span><span>chevron rotate-45</span></div>
+</div>
+</body>
+</html>

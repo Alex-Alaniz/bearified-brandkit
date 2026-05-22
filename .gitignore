@@ -1,0 +1,19 @@
+# Local OS noise
+.DS_Store
+*.swp
+*~
+
+# Local-only / not for the repo
+.deploy-notes.md
+
+# Vercel link metadata (will be re-created via `vercel link` on each machine)
+.vercel/
+
+# Editor / agent local state
+.claude/launch.json
+.claude/cache/
+
+# Env (defensive; no secrets are checked in)
+.env
+.env.*
+!.env.example

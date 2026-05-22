@@ -1,0 +1,59 @@
+/* Shared card framing — every preview is a 700px-wide card.
+   Tokens come from ../colors_and_type.css. */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+@import url("../colors_and_type.css");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg1);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.card {
+  width: 700px;
+  padding: 24px;
+  background: var(--bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--fg3);
+}
+.label-accent { color: var(--accent); }
+
+.swatch-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch {
+  display: flex; flex-direction: column;
+  gap: 6px;
+}
+.swatch .chip {
+  width: 100%;
+  height: 56px;
+  border: 1px solid var(--border-faint);
+}
+.swatch .name {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--fg3);
+}
+.swatch .val {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--fg2);
+  opacity: 0.7;
+}
+
+.hairline { height: 1px; background: var(--border); width: 100%; }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Spacing · Borders &amp; Depth</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .row { display: flex; gap: 18px; align-items: flex-end; }
+  .item { display: flex; flex-direction: column; gap: 8px; }
+  .b1 { width: 90px; height: 56px; border: 1px solid var(--border); background: oklch(0.12 0 0); }
+  .b2 { width: 90px; height: 56px; border-top: 1px solid var(--border); border-left: 1px solid var(--border); background: oklch(0.12 0 0); position: relative; }
+  .b2::after { content:""; position:absolute; bottom:0; right:0; width: 12px; height: 12px; background: var(--bg); transform: rotate(45deg) translate(50%, 50%); border-top: 1px solid var(--border-soft); border-left: 1px solid var(--border-soft); }
+  .b3 { width: 90px; height: 56px; border: 1px solid var(--border-faint); background: oklch(0.12 0 0); }
+  .depth { position: relative; width: 90px; height: 56px; }
+  .depth .top { position: absolute; inset: 0; background: oklch(0.12 0 0); border: 1px solid var(--border); z-index: 2; }
+  .depth .shadow { position: absolute; inset: 0; background: var(--accent-soft); transform: translate(4px, 4px); z-index: 1; }
+  .k { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3); }
+  .v { font-family: var(--font-mono); font-size: 10px; color: var(--fg2); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Borders &amp; depth · hairlines only · faked depth on hover</span>
+  <div class="row">
+    <div class="item"><div class="b1"></div><div class="k">1px · solid</div><div class="v">--border</div></div>
+    <div class="item"><div class="b3"></div><div class="k">1px · soft</div><div class="v">border/30</div></div>
+    <div class="item"><div class="b2"></div><div class="k">top + left only</div><div class="v">signal card</div></div>
+    <div class="item"><div class="depth"><div class="shadow"></div><div class="top"></div></div><div class="k">depth · hover</div><div class="v">accent/5 offset 4px</div></div>
+  </div>
+  <div class="hairline"></div>
+  <div class="v" style="opacity:0.75">No drop shadows. No 2px borders. No dashed lines. Depth is faked by a 1-px-offset accent-tinted duplicate.</div>
+</div>
+</body>
+</html>

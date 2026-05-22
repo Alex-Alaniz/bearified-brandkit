@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Type · Mono labels (IBM Plex Mono)</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .row { display: flex; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+  .row:last-child { border-bottom: 0; }
+  .row .sample { flex: 1; }
+  .row .desc { font-family: var(--font-mono); font-size: 9px; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.25em; width: 130px; text-align: right; }
+  .l-eyebrow { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent); }
+  .l-label   { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3); }
+  .l-micro   { font-family: var(--font-mono); font-size: 9px;  text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3); }
+  .l-time    { font-family: var(--font-mono); font-size: 10px; color: oklch(0.55 0 0 / 0.6); }
+  .l-tab     { font-family: var(--font-mono); font-size: 14px; color: var(--fg1); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Mono · IBM Plex Mono 400/500</span>
+  <div class="row"><div class="sample"><span class="l-eyebrow">01 / Updates</span></div><div class="desc">Section eyebrow · accent</div></div>
+  <div class="row"><div class="sample"><span class="l-label">No. 04 &nbsp;·&nbsp; Services &nbsp;·&nbsp; Stack</span></div><div class="desc">Mono label · muted</div></div>
+  <div class="row"><div class="sample"><span class="l-micro">© 2026 ₿earified. Verified builds.</span></div><div class="desc">Micro caps · footer</div></div>
+  <div class="row"><div class="sample"><span class="l-time">2026.03.05</span></div><div class="desc">Timestamp</div></div>
+  <div class="row"><div class="sample"><span class="l-tab">$38,141.20  ·  44.7x  ·  $91.88/hr</span></div><div class="desc">Tabular nums</div></div>
+</div>
+</body>
+</html>

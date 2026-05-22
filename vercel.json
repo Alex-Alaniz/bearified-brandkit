@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options",   "value": "nosniff" },
+        { "key": "Referrer-Policy",          "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy",       "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "X-Frame-Options",          "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/project/colors_and_type.css",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control",               "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/project/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/org",       "destination": "/project/org/",                        "permanent": false },
+    { "source": "/ui-kit",    "destination": "/project/ui_kits/bearified-interface/", "permanent": false },
+    { "source": "/preview",   "destination": "/project/preview/",                    "permanent": false },
+    { "source": "/figma",     "destination": "https://www.figma.com/community",      "permanent": false }
+  ]
+}

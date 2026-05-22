@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Components · Highlight Text</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .line { font-family: var(--font-display); font-size: 60px; line-height: 1; letter-spacing: -0.005em; color: var(--fg1); }
+  .hl {
+    position: relative; display: inline-block;
+  }
+  .hl::before {
+    content: ""; position: absolute;
+    left: -0.1em; right: -0.1em; top: 0.15em; bottom: 0.1em;
+    background: var(--accent);
+    z-index: 0;
+    transform: scaleX(var(--p, 1)); transform-origin: left center;
+    transition: transform 1s ease-out;
+  }
+  .hl span { position: relative; z-index: 1; color: var(--accent-fg); }
+  .hl.partial::before { --p: 0.6; }
+  .hl.full::before    { --p: 1; }
+  .hl.empty::before   { --p: 0; }
+  .hl.empty span { color: var(--fg1); }
+  .desc { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Highlight text · sweep on scroll-into-view</span>
+  <div class="stack">
+    <div>
+      <div class="line"><span class="hl empty"><span>VERIFIED</span></span> QUALITY</div>
+      <div class="desc" style="margin-top:8px">Before · scaleX 0</div>
+    </div>
+    <div>
+      <div class="line"><span class="hl partial"><span>SCALABLE</span></span> ARCHITECTURE</div>
+      <div class="desc" style="margin-top:8px">Sweeping · scaleX 0.6</div>
+    </div>
+    <div>
+      <div class="line">TRANSPARENT <span class="hl full"><span>PROCESS</span></span></div>
+      <div class="desc" style="margin-top:8px">Settled · scaleX 1 · text flips to black</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

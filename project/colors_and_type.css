@@ -1,0 +1,295 @@
+/* ============================================================
+   BEARIFIED — Colors & Type Tokens
+   Source of truth: Alex-Alaniz/bearified-interface  (app/globals.css)
+   Color space: OKLCH (perceptually uniform, dark-mode first)
+   ------------------------------------------------------------
+   Use the CSS variables, not raw hex/oklch values.  Tokens are
+   organized into three layers:
+
+     1. Foundation palette  — raw values, do not use directly
+     2. Semantic tokens     — fg1, bg, border, accent, etc.
+     3. Element tokens      — h1, h2, p, code, mono-label, etc.
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   FONTS — loaded from Google Fonts in HTML (see <link> in
+   each preview/UI-kit file).  No font substitution needed —
+   all three families ship on Google Fonts as the canonical
+   designs.  Weights pinned to match the next/font config in
+   bearified-interface/app/layout.tsx.
+   ------------------------------------------------------------
+   IBM Plex Sans : 400, 500, 600, 700
+   IBM Plex Mono : 400, 500
+   Bebas Neue    : 400
+   ----------------------------------------------------------- */
+
+:root {
+  /* ── 1. FOUNDATION (OKLCH) ────────────────────────────── */
+
+  /* Mono ramp — zero chroma, dark mode default */
+  --gray-08:  oklch(0.08 0 0);   /* near-black bg */
+  --gray-10:  oklch(0.10 0 0);   /* popover, sidebar */
+  --gray-12:  oklch(0.12 0 0);   /* card */
+  --gray-15:  oklch(0.15 0 0);   /* sidebar-accent */
+  --gray-18:  oklch(0.18 0 0);   /* secondary */
+  --gray-20:  oklch(0.20 0 0);   /* input bg */
+  --gray-25:  oklch(0.25 0 0);   /* border, muted */
+  --gray-55:  oklch(0.55 0 0);   /* muted-fg */
+  --gray-85:  oklch(0.85 0 0);   /* secondary-fg */
+  --gray-95:  oklch(0.95 0 0);   /* foreground / near-white */
+
+  /* Accent — Bearified orange (the only chromatic hue) */
+  --accent:        oklch(0.70 0.20 45);    /* ≈ #f97316 */
+  --accent-fg:     oklch(0.08 0 0);
+  --accent-soft:   oklch(0.70 0.20 45 / 0.20);
+  --accent-line:   oklch(0.70 0.20 45 / 0.60);
+
+  /* Bloomberg-terminal status colors (used on /org dashboards) */
+  --signal-up:     #00ff88;     /* revenue, profit, "up" */
+  --signal-down:   #ff3b3b;     /* expenses, "down" */
+  --signal-mute:   #8d99ae;     /* terminal labels */
+  --signal-coin:   #eab308;     /* $BEARCO yellow */
+
+  /* ── 2. SEMANTIC TOKENS ───────────────────────────────── */
+
+  /* Surfaces */
+  --bg:            var(--gray-08);
+  --bg-elevated:   var(--gray-12);   /* card */
+  --bg-overlay:    var(--gray-10);   /* popover */
+  --bg-sunken:     var(--gray-15);
+  --bg-input:      var(--gray-20);
+  --bg-sidebar:    var(--gray-10);
+
+  /* Foreground */
+  --fg1:           var(--gray-95);   /* primary text */
+  --fg2:           var(--gray-85);   /* secondary text */
+  --fg3:           var(--gray-55);   /* muted, mono labels */
+  --fg-inverse:    var(--gray-08);
+
+  /* Lines & borders — thin, always 1px, never rounded */
+  --border:        var(--gray-25);
+  --border-soft:   oklch(0.25 0 0 / 0.30);  /* border-border/30 idiom */
+  --border-faint:  oklch(0.25 0 0 / 0.20);
+  --hairline:      1px;
+
+  /* Focus / interactive */
+  --ring:          var(--accent);
+
+  /* Geometry — Bearified is SQUARE.  Radius tokens exist for
+     shadcn primitives only; default surfaces are zero-radius. */
+  --radius:        0rem;
+  --radius-sm:     calc(var(--radius) - 4px);
+  --radius-md:     calc(var(--radius) - 2px);
+  --radius-lg:     var(--radius);
+  --radius-pill:   9999px;    /* only for the 1.5px nav dots */
+
+  /* Spacing scale (px) — derived from the editorial gutter
+     system in app/page.tsx (pl-6 md:pl-28).  Use these tokens
+     instead of arbitrary px values. */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-24:  96px;
+  --space-32:  128px;
+  --gutter:    112px;   /* md:pl-28 — fixed nav gutter */
+
+  /* Elevation — Bearified avoids drop shadows.  Use
+     translate-offset "depth" instead (see hover state on
+     SignalCard: -translate-y-2 + accent shadow layer).  These
+     tokens exist only for shadcn parity. */
+  --shadow-sm:  0 1px 0 oklch(0 0 0 / 0.4);
+  --shadow-card: 0 0 0 1px var(--border);
+
+  /* ── 3. TYPE FAMILIES ─────────────────────────────────── */
+  --font-sans:    "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "Menlo", monospace;
+  --font-display: "Bebas Neue", "Bebas Neue Fallback", "IBM Plex Sans", sans-serif;
+}
+
+/* Light-mode variant — invoked by .light selector or
+   prefers-color-scheme: light.  Bearified ships dark-default;
+   light mode is provided for parity. */
+@media (prefers-color-scheme: light) {
+  :root.auto-theme {
+    --bg:         oklch(1 0 0);
+    --bg-elevated: oklch(0.97 0 0);
+    --fg1:        oklch(0.145 0 0);
+    --fg2:        oklch(0.30 0 0);
+    --fg3:        oklch(0.556 0 0);
+    --border:     oklch(0.922 0 0);
+  }
+}
+
+/* ============================================================
+   ELEMENT TOKENS — preset semantic styles
+   ------------------------------------------------------------
+   Apply via class (e.g. <h1 class="t-display">) OR use the
+   element-level rules below as a typographic baseline.
+   ============================================================ */
+
+html, body {
+  background: var(--bg);
+  color: var(--fg1);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* DISPLAY — Bebas Neue.  Used for hero text, section
+   headings, large numbers in the org dashboard. */
+.t-display,
+.t-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--fg1);
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  color: var(--fg1);
+}
+
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--fg1);
+}
+
+/* SUBTITLE — Bebas, muted.  Sits under hero title. */
+.t-subtitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1rem, 3vw, 2rem);
+  letter-spacing: 0.02em;
+  color: oklch(0.55 0 0 / 0.6);
+}
+
+/* BODY — IBM Plex Sans 400.  Default paragraph. */
+.t-body,
+p {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg2);
+}
+
+.t-body-sm {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--fg2);
+}
+
+/* MONO — IBM Plex Mono.  Used for labels, status,
+   timestamps, technical text.  Tracking + uppercase is the
+   defining Bearified signature. */
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+.t-mono-label {              /* the universal section label */
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--fg3);
+  font-weight: 400;
+}
+
+.t-mono-accent {             /* same as above, in accent */
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.t-mono-micro {              /* footer fine print */
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--fg3);
+}
+
+/* CODE — inline + block monospace text */
+code,
+.t-code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--fg1);
+  background: var(--bg-elevated);
+  padding: 0 4px;
+}
+
+/* LINK — quiet by default, accent on hover */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+a.t-link {
+  color: var(--fg1);
+  border-bottom: 1px solid var(--border);
+}
+a.t-link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* SELECTION — orange, like the source repo */
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ============================================================
+   UTILITY — the editorial section-number idiom.
+   Used everywhere: "01 / Updates", "02 / Projects", etc.
+   ============================================================ */
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+}
+
+/* ============================================================
+   BACKGROUND PATTERNS — the noise + grid signature
+   ============================================================ */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, oklch(0.20 0 0) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.20 0 0) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.bg-noise {
+  position: relative;
+}
+.bg-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

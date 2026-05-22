@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Components · Inputs &amp; Form</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .lbl { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--fg3); }
+  .inp {
+    background: oklch(0.20 0 0);
+    border: 1px solid var(--border);
+    color: var(--fg1);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    padding: 10px 12px;
+    width: 100%;
+    outline: none;
+  }
+  .inp:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .inp.focused { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .inp::placeholder { color: var(--fg3); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .switch { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--fg2); }
+  .switch .ctl { width: 36px; height: 20px; background: oklch(0.25 0 0); position: relative; border: 1px solid var(--border); }
+  .switch .ctl .knob { position: absolute; top: 1px; left: 1px; width: 16px; height: 16px; background: var(--fg1); }
+  .switch.on .ctl { background: var(--accent); border-color: var(--accent); }
+  .switch.on .ctl .knob { left: 17px; background: var(--accent-fg); }
+  .ta { min-height: 60px; resize: none; font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Inputs · square · focus = accent ring</span>
+  <div class="row">
+    <div class="field">
+      <span class="lbl">Name</span>
+      <input class="inp" value="Alex Alaniz" />
+    </div>
+    <div class="field">
+      <span class="lbl">Email · focused</span>
+      <input class="inp focused" value="alex@bearified.co" />
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">Project description</span>
+    <textarea class="inp ta" placeholder="Describe what you're trying to build…"></textarea>
+  </div>
+  <div style="display:flex; gap: 28px; align-items: center;">
+    <div class="switch on"><div class="ctl"><div class="knob"></div></div><span>Sound on</span></div>
+    <div class="switch"><div class="ctl"><div class="knob"></div></div><span>Sound off</span></div>
+  </div>
+</div>
+</body>
+</html>

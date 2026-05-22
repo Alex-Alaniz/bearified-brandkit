@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<title>₿earified · /org Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../colors_and_type.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/bearified-icon.svg" />
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg1); }
+  body { font-family: var(--font-sans); overflow-x: hidden; min-height: 100vh; }
+  ::selection { background: var(--accent); color: var(--accent-fg); }
+
+  /* Background layers */
+  .bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.20 0 0) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.20 0 0) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.30;
+  }
+  .bg-blueprint {
+    background: url("../assets/blueprint-master-dark.png") center / cover no-repeat;
+    opacity: 0.10;
+    filter: blur(1.5px);
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04; mix-blend-mode: overlay;
+  }
+
+  main { position: relative; z-index: 1; padding: 32px 32px 64px; max-width: 1440px; margin: 0 auto; }
+  @media (max-width: 720px) { main { padding: 24px 16px 48px; } }
+
+  /* Terminal header bar */
+  .term-bar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 12px 16px; margin-bottom: 24px;
+    border: 1px solid var(--border);
+    background: oklch(0.10 0 0);
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--fg3);
+  }
+  .term-bar .ico { width: 18px; height: 18px; }
+  .term-bar .pipe { color: var(--border); }
+  .term-bar b { color: var(--fg1); font-weight: 500; }
+  .term-bar .live {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--signal-up); letter-spacing: 0.3em;
+  }
+  .term-bar .live .dot {
+    width: 6px; height: 6px; border-radius: 9999px;
+    background: var(--signal-up);
+    box-shadow: 0 0 8px var(--signal-up);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .term-bar .clk { color: var(--fg1); font-variant-numeric: tabular-nums; letter-spacing: 0.15em; }
+  .term-bar a {
+    color: var(--fg3); text-decoration: none; border-bottom: 1px solid transparent;
+    transition: color 200ms, border-color 200ms;
+  }
+  .term-bar a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .term-bar .back { margin-left: auto; }
+
+  /* Page head */
+  .head { margin-bottom: 32px; }
+  .head .eyebrow {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--accent);
+  }
+  .head h1 {
+    margin-top: 8px;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.95; letter-spacing: -0.005em;
+    color: var(--fg1);
+  }
+  .head h1 i { font-style: normal; color: var(--accent); }
+  .head .sub {
+    margin-top: 12px; max-width: 56rem;
+    font-family: var(--font-mono); font-size: 12px;
+    line-height: 1.7; color: var(--fg3);
+  }
+  .head .sub b { color: var(--fg1); font-weight: 500; }
+
+  /* KPI strip */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: var(--border-soft);
+    border: 1px solid var(--border-soft);
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi {
+    background: oklch(0.10 0 0);
+    padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+    min-height: 112px;
+  }
+  .kpi .lbl {
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--signal-mute);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .kpi .lbl .dot { width: 6px; height: 6px; border-radius: 9999px; }
+  .kpi .lbl .dot.up   { background: var(--signal-up); box-shadow: 0 0 6px var(--signal-up); }
+  .kpi .lbl .dot.down { background: var(--signal-down); box-shadow: 0 0 6px var(--signal-down); }
+  .kpi .lbl .dot.acc  { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  .kpi .val {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg1);
+  }
+  .kpi .val.up   { color: var(--signal-up); text-shadow: 0 0 20px oklch(0.85 0.20 152 / 0.30); }
+  .kpi .val.down { color: var(--signal-down); }
+  .kpi .val.acc  { color: var(--accent); }
+  .kpi .val .u   { color: var(--fg3); font-size: 0.4em; letter-spacing: 0.2em; }
+  .kpi .delta {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--fg3);
+    font-variant-numeric: tabular-nums;
+    margin-top: auto;
+  }
+  .kpi .delta b { font-weight: 500; }
+  .kpi .delta .up   { color: var(--signal-up); }
+  .kpi .delta .down { color: var(--signal-down); }
+
+  /* Layout grid */
+  .row { display: grid; gap: 24px; margin-bottom: 32px; }
+  .row.split { grid-template-columns: 2fr 1fr; }
+  @media (max-width: 900px) { .row.split { grid-template-columns: 1fr; } }
+
+  /* Panel chrome */
+  .panel {
+    position: relative;
+    background: oklch(0.10 0 0);
+    border: 1px solid var(--border-soft);
+    padding: 24px;
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin-bottom: 20px;
+  }
+  .panel-head h3 {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--signal-mute);
+    font-weight: 400;
+  }
+  .panel-head h3 b { color: var(--fg1); font-weight: 500; letter-spacing: 0.2em; }
+  .panel-head .meta {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--fg3); letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .panel-head .meta b { color: var(--signal-up); font-weight: 500; }
+
+  /* Sparkbar */
+  .sparkbar {
+    display: flex; align-items: flex-end; gap: 6px;
+    height: 140px;
+  }
+  .sparkbar .bar {
+    flex: 1; min-width: 0;
+    background: linear-gradient(to top, oklch(0.85 0.20 152 / 0.05), var(--signal-up));
+    position: relative;
+    transition: opacity 200ms;
+  }
+  .sparkbar .bar:hover { opacity: 0.8; }
+  .spark-axis {
+    margin-top: 12px;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: var(--fg3);
+  }
+
+  /* $BEARCO panel */
+  .coin {
+    background: oklch(0.10 0 0);
+    border: 1px solid var(--border-soft);
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 16px;
+    min-height: 100%;
+  }
+  .coin .top {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--signal-coin);
+  }
+  .coin .top .dot {
+    width: 8px; height: 8px; border-radius: 9999px;
+    background: var(--signal-coin); box-shadow: 0 0 10px var(--signal-coin);
+  }
+  .coin .price {
+    font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 0.95;
+    color: var(--signal-coin);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 24px oklch(0.80 0.18 86 / 0.30);
+  }
+  .coin .changes { display: flex; gap: 24px; flex-wrap: wrap; }
+  .coin .changes div {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--fg3);
+  }
+  .coin .changes b {
+    display: block; margin-top: 4px;
+    font-family: var(--font-mono); font-size: 14px;
+    color: var(--signal-up); font-variant-numeric: tabular-nums;
+    text-transform: none; letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .coin .changes b.dn { color: var(--signal-down); }
+  .coin .ticker {
+    margin-top: auto;
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--fg3); line-height: 1.7;
+  }
+  .coin .ticker b { color: var(--fg1); font-weight: 500; }
+
+  /* Pipeline */
+  .pipeline { display: flex; flex-direction: column; gap: 18px; }
+  .ppl-row {
+    display: grid; grid-template-columns: 180px 1fr 90px 80px;
+    gap: 16px; align-items: center;
+  }
+  @media (max-width: 600px) {
+    .ppl-row { grid-template-columns: 120px 1fr 60px; }
+    .ppl-row .stage { display: none; }
+  }
+  .ppl-row .name {
+    font-family: var(--font-display); font-size: 22px; color: var(--fg1);
+    line-height: 1;
+  }
+  .ppl-row .name i { font-style: normal; color: var(--accent); }
+  .ppl-row .bar-wrap { height: 6px; background: oklch(0.20 0 0); position: relative; overflow: hidden; }
+  .ppl-row .bar-wrap .bar {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    background: linear-gradient(to right, oklch(0.85 0.20 152 / 0.25), var(--signal-up));
+  }
+  .ppl-row .stage,
+  .ppl-row .pct {
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: var(--fg3); text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ppl-row .pct { color: var(--fg1); }
+  .ppl-row .pct b { font-weight: 500; }
+  .ppl-row.stalled .bar { background: linear-gradient(to right, oklch(0.20 0 0), var(--signal-mute)); }
+  .ppl-row.stalled .pct { color: var(--signal-mute); }
+  .ppl-row.live   .pct { color: var(--signal-up); }
+  .ppl-row.live   .stage { color: var(--signal-up); }
+
+  /* Org grid */
+  .org-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: var(--border-soft);
+    border: 1px solid var(--border-soft);
+  }
+  @media (max-width: 1100px) { .org-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px)  { .org-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px)  { .org-grid { grid-template-columns: 1fr; } }
+  .agent {
+    background: oklch(0.10 0 0);
+    padding: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    min-height: 260px;
+    position: relative;
+    transition: background 200ms;
+  }
+  .agent:hover { background: oklch(0.12 0 0); }
+  .agent .avatar {
+    width: 100%; aspect-ratio: 1;
+    background: oklch(0.15 0 0);
+    background-position: center;
+    background-size: cover;
+    border: 1px solid var(--border);
+    filter: grayscale(1) contrast(1.05);
+  }
+  .agent .avatar.empty {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 48px;
+    color: var(--fg3);
+  }
+  .agent .lvl {
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--accent);
+  }
+  .agent .nm {
+    font-family: var(--font-display); font-size: 22px; line-height: 1;
+    color: var(--fg1);
+  }
+  .agent .nm i { font-style: normal; color: var(--accent); }
+  .agent .ro {
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--fg3);
+  }
+  .agent .status {
+    margin-top: auto;
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: var(--signal-up);
+  }
+  .agent .status .dot {
+    width: 5px; height: 5px; border-radius: 9999px;
+    background: var(--signal-up);
+    box-shadow: 0 0 6px var(--signal-up);
+  }
+  .agent.idle .status   { color: var(--signal-mute); }
+  .agent.idle .status .dot { background: var(--signal-mute); box-shadow: none; }
+
+  /* Activity log */
+  .log {
+    display: flex; flex-direction: column; gap: 0;
+    max-height: 340px; overflow-y: auto;
+    font-family: var(--font-mono); font-size: 11px;
+    line-height: 1.5;
+  }
+  .log .ln {
+    display: grid; grid-template-columns: 64px 60px 1fr;
+    gap: 12px; align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-faint);
+  }
+  .log .ln .t { color: var(--fg3); font-variant-numeric: tabular-nums; }
+  .log .ln .lvl {
+    text-transform: uppercase; letter-spacing: 0.25em; font-size: 9px;
+    color: var(--signal-mute);
+  }
+  .log .ln .lvl.ok   { color: var(--signal-up); }
+  .log .ln .lvl.warn { color: var(--signal-coin); }
+  .log .ln .lvl.err  { color: var(--signal-down); }
+  .log .ln .lvl.acc  { color: var(--accent); }
+  .log .ln .msg { color: var(--fg2); }
+  .log .ln .msg code {
+    color: var(--fg1); background: transparent; padding: 0;
+    font-family: var(--font-mono);
+  }
+
+  /* Footer */
+  footer.foot {
+    margin-top: 48px; padding-top: 24px;
+    border-top: 1px solid var(--border-faint);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    font-family: var(--font-mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.25em; color: var(--fg3);
+  }
+  footer.foot a { color: var(--fg2); text-decoration: none; transition: color 200ms; }
+  footer.foot a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer bg-blueprint"></div>
+<div class="bg-layer bg-noise"></div>
+
+<main>
+
+  <div class="term-bar">
+    <img src="../assets/bearified-icon.svg" alt="" class="ico" />
+    <span><b>/org</b> &nbsp;Bloomberg Terminal</span>
+    <span class="pipe">/</span>
+    <span class="live"><span class="dot"></span>Live</span>
+    <span class="pipe">/</span>
+    <span class="clk" id="clk">2026·05·21 · 14:00:00 UTC</span>
+    <span class="pipe">/</span>
+    <span>Mac mini M4 Pro · 100.113.18.26</span>
+    <span class="back"><a href="../../index.html">← Home</a></span>
+  </div>
+
+  <header class="head">
+    <span class="eyebrow">05 / Numbers</span>
+    <h1><i>ONE HUMAN.</i> 39 AGENTS.</h1>
+    <p class="sub">
+      Live operational state of the <b>₿earifiedCo</b> agent corporation.
+      Revenue, expenses, ROI, agent activity, and pipeline status from the CTO node.
+      All numbers tabular, mono-labelled, terminal-grade. The only chromatic colors on this page are signal &mdash; never decoration.
+    </p>
+  </header>
+
+  <!-- KPI strip -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="lbl"><span class="dot up"></span>Revenue · MTD</div>
+      <div class="val up">$39,560</div>
+      <div class="delta"><span class="up">▲ 12.4%</span> &nbsp;vs prior month</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl"><span class="dot down"></span>Expenses · MTD</div>
+      <div class="val down">$1,418</div>
+      <div class="delta"><span class="down">▲ 4.1%</span> &nbsp;vs prior month</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl"><span class="dot up"></span>Net Profit</div>
+      <div class="val up">$38,141</div>
+      <div class="delta"><b>96.4%</b> margin · YTD</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl"><span class="dot acc"></span>ROI on AI</div>
+      <div class="val acc">44.7×</div>
+      <div class="delta">spend → engineering output</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl"><span class="dot acc"></span>Effective Rate</div>
+      <div class="val acc">$91.88<span class="u"> /HR</span></div>
+      <div class="delta">39 agents · 24/7 · 1 human</div>
+    </div>
+  </div>
+
+  <!-- Cashflow + $BEARCO -->
+  <div class="row split">
+    <div class="panel">
+      <div class="panel-head">
+        <h3><b>Cashflow</b> · last 14 days</h3>
+        <div class="meta">USD &nbsp;·&nbsp; <b>+$38,141 net</b></div>
+      </div>
+      <div class="sparkbar">
+        <div class="bar" style="height:48%;"></div>
+        <div class="bar" style="height:63%;"></div>
+        <div class="bar" style="height:82%;"></div>
+        <div class="bar" style="height:73%;"></div>
+        <div class="bar" style="height:96%;"></div>
+        <div class="bar" style="height:77%;"></div>
+        <div class="bar" style="height:91%;"></div>
+        <div class="bar" style="height:100%;"></div>
+        <div class="bar" style="height:85%;"></div>
+        <div class="bar" style="height:73%;"></div>
+        <div class="bar" style="height:99%;"></div>
+        <div class="bar" style="height:88%;"></div>
+        <div class="bar" style="height:79%;"></div>
+        <div class="bar" style="height:90%;"></div>
+      </div>
+      <div class="spark-axis">
+        <span>D-14</span><span>D-10</span><span>D-7</span><span>D-3</span><span>Today</span>
+      </div>
+    </div>
+
+    <div class="coin">
+      <div class="top"><span class="dot"></span>$BEARCO · Solana</div>
+      <div class="price">$21,510</div>
+      <div class="changes">
+        <div>24h <b>+3.42%</b></div>
+        <div>7d <b>+18.91%</b></div>
+        <div>30d <b class="dn">-2.14%</b></div>
+      </div>
+      <div class="ticker">
+        Token tracked on Solana. Treasury allocation 12%.<br/>
+        Last trade <b>2026·05·21 · 13:54 UTC</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Pipeline + Activity log -->
+  <div class="row split">
+    <div class="panel">
+      <div class="panel-head">
+        <h3><b>Project pipeline</b></h3>
+        <div class="meta">9 tracked &nbsp;·&nbsp; <b>3 live</b></div>
+      </div>
+      <div class="pipeline">
+        <div class="ppl-row">
+          <span class="name"><i>₿</i>earo</span>
+          <div class="bar-wrap"><div class="bar" style="width:78%"></div></div>
+          <span class="stage">Beta</span>
+          <span class="pct"><b>78%</b></span>
+        </div>
+        <div class="ppl-row live">
+          <span class="name">OpenClaws</span>
+          <div class="bar-wrap"><div class="bar" style="width:100%"></div></div>
+          <span class="stage">Live</span>
+          <span class="pct"><b>100%</b></span>
+        </div>
+        <div class="ppl-row">
+          <span class="name">BearCrawl</span>
+          <div class="bar-wrap"><div class="bar" style="width:64%"></div></div>
+          <span class="stage">Dev</span>
+          <span class="pct"><b>64%</b></span>
+        </div>
+        <div class="ppl-row live">
+          <span class="name"><i>₿</i>earified Interface</span>
+          <div class="bar-wrap"><div class="bar" style="width:100%"></div></div>
+          <span class="stage">Live</span>
+          <span class="pct"><b>100%</b></span>
+        </div>
+        <div class="ppl-row live">
+          <span class="name">CTO Node</span>
+          <div class="bar-wrap"><div class="bar" style="width:100%"></div></div>
+          <span class="stage">Live</span>
+          <span class="pct"><b>100%</b></span>
+        </div>
+        <div class="ppl-row">
+          <span class="name">Multi-Chain Infra</span>
+          <div class="bar-wrap"><div class="bar" style="width:52%"></div></div>
+          <span class="stage">Dev</span>
+          <span class="pct"><b>52%</b></span>
+        </div>
+        <div class="ppl-row stalled">
+          <span class="name">Cybear</span>
+          <div class="bar-wrap"><div class="bar" style="width:28%"></div></div>
+          <span class="stage">Stalled</span>
+          <span class="pct"><b>28%</b></span>
+        </div>
+        <div class="ppl-row stalled">
+          <span class="name">BlazeCamp</span>
+          <div class="bar-wrap"><div class="bar" style="width:14%"></div></div>
+          <span class="stage">Coord.</span>
+          <span class="pct"><b>14%</b></span>
+        </div>
+        <div class="ppl-row">
+          <span class="name">StoreFront</span>
+          <div class="bar-wrap"><div class="bar" style="width:92%"></div></div>
+          <span class="stage">Maint.</span>
+          <span class="pct"><b>92%</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3><b>Agent activity</b></h3>
+        <div class="meta">last 8 events</div>
+      </div>
+      <div class="log">
+        <div class="ln"><span class="t">13:58:42</span><span class="lvl ok">ok</span><span class="msg">HoE heartbeat → Slack #engineering · 5 tickets reviewed</span></div>
+        <div class="ln"><span class="t">13:54:11</span><span class="lvl ok">ok</span><span class="msg"><code>bearo-lead</code> deployed Bearo iOS build <code>r872</code></span></div>
+        <div class="ln"><span class="t">13:48:03</span><span class="lvl acc">acc</span><span class="msg">CTO authorized infra deploy · <code>openclaw-gateway</code></span></div>
+        <div class="ln"><span class="t">13:31:55</span><span class="lvl warn">warn</span><span class="msg">Token usage 78% of daily budget · Opus 4.7</span></div>
+        <div class="ln"><span class="t">13:18:09</span><span class="lvl ok">ok</span><span class="msg">Telegram bot posted update to <code>$BEARCO</code> group</span></div>
+        <div class="ln"><span class="t">12:55:47</span><span class="lvl ok">ok</span><span class="msg"><code>cybear-lead</code> merged PR #224 · review passed</span></div>
+        <div class="ln"><span class="t">12:42:13</span><span class="lvl err">err</span><span class="msg">Sentry · <code>storefront/lambda</code> 1 exception · resolved</span></div>
+        <div class="ln"><span class="t">12:14:28</span><span class="lvl ok">ok</span><span class="msg">Heartbeat sweep · 39/39 agents responsive</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Org grid -->
+  <div class="panel" style="margin-bottom:32px;">
+    <div class="panel-head">
+      <h3><b>Org chart</b> · 39 agents · L1 → L5</h3>
+      <div class="meta">heartbeat <b>·</b> 24/7</div>
+    </div>
+    <div class="org-grid">
+      <div class="agent">
+        <div class="avatar" style="background-image:url('../assets/avatars/cto.png')"></div>
+        <span class="lvl">L5</span>
+        <span class="nm">Claude CTO</span>
+        <span class="ro">Engineering</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar" style="background-image:url('../assets/avatars/cos.png')"></div>
+        <span class="lvl">L5</span>
+        <span class="nm">Chief of Staff</span>
+        <span class="ro">Operations</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar" style="background-image:url('../assets/avatars/cgo.png')"></div>
+        <span class="lvl">L5</span>
+        <span class="nm">Growth Officer</span>
+        <span class="ro">Growth · CGO</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar" style="background-image:url('../assets/avatars/hoe.png')"></div>
+        <span class="lvl">L4</span>
+        <span class="nm">Head of Eng</span>
+        <span class="ro">Director</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar" style="background-image:url('../assets/avatars/bearo-lead.png')"></div>
+        <span class="lvl">L3</span>
+        <span class="nm"><i>₿</i>earo Lead</span>
+        <span class="ro">iOS · RN</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar" style="background-image:url('../assets/avatars/openclaws-lead.png')"></div>
+        <span class="lvl">L3</span>
+        <span class="nm">OpenClaws Lead</span>
+        <span class="ro">Platform</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent idle">
+        <div class="avatar empty">C</div>
+        <span class="lvl">L3</span>
+        <span class="nm">Cybear Lead</span>
+        <span class="ro">Web · Solana</span>
+        <span class="status"><span class="dot"></span>idle</span>
+      </div>
+      <div class="agent idle">
+        <div class="avatar empty">B</div>
+        <span class="lvl">L3</span>
+        <span class="nm">BlazeCamp Lead</span>
+        <span class="ro">Mobile</span>
+        <span class="status"><span class="dot"></span>idle</span>
+      </div>
+      <div class="agent">
+        <div class="avatar empty"><i style="font-style:normal; color:var(--accent);">₿</i></div>
+        <span class="lvl">L3</span>
+        <span class="nm">BearCrawl Lead</span>
+        <span class="ro">API · Scrape</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar empty">S</div>
+        <span class="lvl">L3</span>
+        <span class="nm">StoreFront Lead</span>
+        <span class="ro">Lambda · MSSQL</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar empty">C</div>
+        <span class="lvl">L2</span>
+        <span class="nm">Community</span>
+        <span class="ro">Telegram · Discord</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar empty">M</div>
+        <span class="lvl">L2</span>
+        <span class="nm">Marketing</span>
+        <span class="ro">Content</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent">
+        <div class="avatar empty">S</div>
+        <span class="lvl">L2</span>
+        <span class="nm">Sales</span>
+        <span class="ro">Outbound</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+      <div class="agent idle">
+        <div class="avatar empty">?</div>
+        <span class="lvl">L2</span>
+        <span class="nm">Support</span>
+        <span class="ro">User-facing</span>
+        <span class="status"><span class="dot"></span>idle</span>
+      </div>
+      <div class="agent">
+        <div class="avatar empty">↯</div>
+        <span class="lvl">L1</span>
+        <span class="nm">Heartbeat</span>
+        <span class="ro">24 cron · 15m</span>
+        <span class="status"><span class="dot"></span>online</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>© 2026 ₿earified · <a href="https://bearified.co" target="_blank" rel="noopener">bearified.co/org</a></p>
+    <p>Verified builds. Battle-tested code.</p>
+  </footer>
+
+</main>
+
+<script>
+  // Live UTC clock — only dynamic content. Uses textContent (no innerHTML).
+  const clk = document.getElementById("clk");
+  function tickClock() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    clk.textContent =
+      `${d.getUTCFullYear()}·${pad(d.getUTCMonth()+1)}·${pad(d.getUTCDate())} · ` +
+      `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+</script>
+
+</body>
+</html>

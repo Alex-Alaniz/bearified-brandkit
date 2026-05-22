@@ -1,0 +1,15 @@
+<svg width="180" height="180" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  
+  <rect class="bg" width="512" height="512" rx="108"></rect>
+  <g class="fg">
+    <rect x="188" y="52" width="28" height="56" rx="4"></rect>
+    <rect x="268" y="52" width="28" height="56" rx="4"></rect>
+    <path d="M156 100h120c44 0 80 32 80 72s-36 72-80 72H156V100z"></path>
+    <path d="M156 236h132c48 0 88 34 88 78s-40 78-88 78H156V236z"></path>
+    <rect x="156" y="100" width="32" height="292"></rect>
+    <rect x="188" y="132" width="72" height="80" rx="20" class="cutout"></rect>
+    <rect x="188" y="268" width="84" height="92" rx="22" class="cutout"></rect>
+    <rect x="188" y="392" width="28" height="56" rx="4"></rect>
+    <rect x="268" y="392" width="28" height="56" rx="4"></rect>
+  </g>
+</svg>

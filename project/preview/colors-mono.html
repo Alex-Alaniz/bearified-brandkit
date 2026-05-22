@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Colors · Mono Surfaces</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .swatch .chip { height: 64px; border: 1px solid var(--border-faint); }
+  .name { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg3); margin-top: 6px; }
+  .val { font-family: var(--font-mono); font-size: 9px; color: var(--fg2); opacity: 0.7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Surfaces · OKLCH mono ramp (L only, chroma = 0)</span>
+  <div class="grid">
+    <div class="swatch"><div class="chip" style="background:oklch(0.08 0 0)"></div><div class="name">bg</div><div class="val">L 0.08</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.10 0 0)"></div><div class="name">overlay</div><div class="val">L 0.10</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.12 0 0)"></div><div class="name">card</div><div class="val">L 0.12</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.15 0 0)"></div><div class="name">sunken</div><div class="val">L 0.15</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.18 0 0)"></div><div class="name">secondary</div><div class="val">L 0.18</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.20 0 0)"></div><div class="name">input</div><div class="val">L 0.20</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.25 0 0)"></div><div class="name">border</div><div class="val">L 0.25</div></div>
+  </div>
+  <span class="label">Foreground steps</span>
+  <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="swatch"><div class="chip" style="background:oklch(0.55 0 0); border:0"></div><div class="name">fg3 · muted</div><div class="val">L 0.55</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.85 0 0); border:0"></div><div class="name">fg2</div><div class="val">L 0.85</div></div>
+    <div class="swatch"><div class="chip" style="background:oklch(0.95 0 0); border:0"></div><div class="name">fg1</div><div class="val">L 0.95</div></div>
+    <div class="swatch"><div class="chip" style="background:#fff; border:0"></div><div class="name">pure white</div><div class="val">— rarely used</div></div>
+  </div>
+</div>
+</body>
+</html>
