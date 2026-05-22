@@ -407,6 +407,28 @@
   }
   .dl .row svg { width: 14px; height: 14px; }
 
+  /* Pending tile (e.g. Figma) — visibly not-yet-clickable, but still scannable */
+  .dl.dl-pending {
+    cursor: default;
+    position: relative;
+  }
+  .dl.dl-pending h4 { color: var(--fg2); }
+  .dl.dl-pending:hover { background: oklch(0.10 0 0); }   /* no hover lift */
+  .dl.dl-pending:hover h4 { color: var(--fg2); }           /* no accent jump */
+  .dl.dl-pending .ico { opacity: 0.55; }
+  .dl.dl-pending::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 6px,
+        oklch(0.70 0.20 45 / 0.04) 6px,
+        oklch(0.70 0.20 45 / 0.04) 7px
+      );
+  }
+
   /* ===== Footer ===== */
   footer.foot {
     padding: 48px 64px; border-top: 1px solid var(--border-soft);
@@ -1386,8 +1408,8 @@ document.querySelectorAll(".hl").forEach((el) =&gt; obs.observe(el));
       <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download MD</span></div>
     </a>
 
-    <a class="dl" id="dl-figma" href="https://www.figma.com/community/file/bearified-design-system" target="_blank" rel="noopener" data-pending="true">
-      <div class="top"><span class="n">07</span><span class="ext">figma · pending</span></div>
+    <div class="dl dl-pending" id="dl-figma" data-pending="true" role="group" aria-label="Figma library — not yet available">
+      <div class="top"><span class="n">07</span><span class="ext" style="color:var(--accent);">figma · planned</span></div>
       <div class="ico" style="display:flex; align-items:center; justify-content:center;">
         <svg viewBox="0 0 38 57" width="38" height="57" aria-hidden="true">
           <path d="M19 28.5a9.5 9.5 0 1 1 9.5 9.5h-9.5V28.5z" fill="oklch(0.70 0.20 45)"/>
@@ -1398,9 +1420,12 @@ document.querySelectorAll(".hl").forEach((el) =&gt; obs.observe(el));
         </svg>
       </div>
       <h4>Figma Library</h4>
-      <p>Tokens, components, and previews as a Figma file for the human-designer side of the team. <b style="color:var(--accent);">URL pending</b> &mdash; ping Alex when ready and I&apos;ll wire it in.</p>
-      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg><span>Open in Figma ↗</span></div>
-    </a>
+      <p>Tokens, components, and previews exported as a Figma file. <b style="color:var(--accent);">Not yet built.</b> The CSS tokens, SVG glyph, and preview HTML cards in this repo are the canonical source — the Figma will mirror them when ready.</p>
+      <div class="row" style="color:var(--fg3);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Planned · track in <a href="https://github.com/Alex-Alaniz/bearified-brandkit/issues" target="_blank" rel="noopener" style="color:var(--accent); border-bottom: 1px solid var(--accent);">GitHub issues</a></span>
+      </div>
+    </div>
 
     <a class="dl" href="project/org/index.html">
       <div class="top"><span class="n">08</span><span class="ext">html · dashboard</span></div>
